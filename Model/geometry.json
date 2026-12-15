@@ -1,0 +1,32 @@
+{
+  "nodes": 30,
+  "meshes": 28,
+  "materials": 20,
+  "textures": 3,
+  "triangles": 54188,
+  "primitives": 45,
+  "bytes": 3214496,
+  "clips": {
+    "LandingGear": 11,
+    "Flaps": 2,
+    "Ailerons": 2,
+    "Elevator": 2,
+    "Rudder": 1
+  },
+  "bounds_blender_metres": [
+    [
+      -6.449999809265137,
+      5.800000190734863
+    ],
+    [
+      -5.300000190734863,
+      5.300000190734863
+    ],
+    [
+      -1.7200000286102295,
+      2.5298473834991455
+    ]
+  ],
+  "verified_joint_samples": 1024,
+  "max_quaternion_error": 1.3328003749250113e-07
+}

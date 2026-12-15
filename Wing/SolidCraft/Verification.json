@@ -1,0 +1,120 @@
+{
+  "Boxer": {
+    "study_sha256": "4b6dabe5b4bc2776c35834127a0c9d786a53df2351834da84527cea0f72074d2",
+    "bdf_sha256": "825b4ff5b2835f909c757c09a66cb99d329fd828dbe794a9607bea412e9754d5",
+    "BDF_cards": {
+      "GRID": 5445,
+      "CQUAD4": 6080,
+      "CTRIA3": 112,
+      "CBAR": 1920,
+      "RBE2": 12,
+      "RBE3": 47,
+      "CBUSH": 2,
+      "MPC": 72
+    },
+    "profile": "RAE 2822 AIRFOIL",
+    "thickness_ratio": 0.12110699999999999,
+    "matching_source_points_per_section": 130,
+    "checks_passed": 8,
+    "shell_quality": "ok",
+    "solver_run": false
+  },
+  "C101_RAE2822.sc": {
+    "sha256": "cdced44621594b9f55811ed3cfeef00ae62da8dfc3b402f0237fca82f73478fd",
+    "units": "mm",
+    "body_count": 540,
+    "closed_single_shell_positive_volume": 540,
+    "features": 1502,
+    "fully_fixed_valid_profiles": 962,
+    "timeline_errors": 0,
+    "timeline_warnings": 0,
+    "unmodified_boxer_parts": 540,
+    "max_unmodified_relative_volume_diff": 0.0,
+    "max_unmodified_bbox_mm": 0.0,
+    "hidden_bodies": 63,
+    "reference_envelopes_included": 14,
+    "materials": {
+      "Default": 22,
+      "Boxer AL2024": 518
+    }
+  },
+  "C101_RAE2822_Detail.sc": {
+    "sha256": "01273877d120c07125902b629c54ddb7798d02e3815d7b5588060da7b8b810f0",
+    "units": "mm",
+    "body_count": 741,
+    "closed_single_shell_positive_volume": 741,
+    "features": 2102,
+    "fully_fixed_valid_profiles": 1145,
+    "timeline_errors": 0,
+    "timeline_warnings": 0,
+    "unmodified_boxer_parts": 492,
+    "max_unmodified_relative_volume_diff": 0.0,
+    "max_unmodified_bbox_mm": 0.0,
+    "hidden_bodies": 75,
+    "reference_envelopes_included": 14,
+    "materials": {
+      "Default": 22,
+      "Boxer AL2024": 659,
+      "Bronze": 12,
+      "Steel": 48
+    }
+  },
+  "CAD_sections": {
+    "reference_span_mm": 10600,
+    "root_and_tip_chords_mm": [
+      2360,
+      1416
+    ],
+    "checked": "Boxer CAD plan root and both tips against all RAE 2822 coordinate pairs, before spline interpolation",
+    "max_point_difference_mm": 0.001723163678742013
+  },
+  "CAD_only": {
+    "modified_boxer_members": 48,
+    "additional_parts": {
+      "15  Fixed aft skins  /  Upper": 10,
+      "15  Fixed aft skins  /  Lower": 10,
+      "15  Fixed edge closures": 10,
+      "15  Cove lips  /  Upper": 24,
+      "15  Cove lips  /  Lower": 24,
+      "15  Aft closing ribs": 15,
+      "16  Rib doublers": 24,
+      "17  Opening flanges": 24,
+      "18  Hinge sleeves": 12,
+      "19  Hinge pins": 12,
+      "20  Thrust washers": 24,
+      "21  Pin retainers": 12
+    },
+    "aft_rib_openings": 24,
+    "hinge_pin_stations": 12,
+    "max_relative_drill_volume_error": 2.2375434838295405e-12,
+    "axial_gap_boss_to_control_rib_mm": 0.15,
+    "axial_gap_locations_checked": 24,
+    "note": "Local axial gap computed from placement and gauge. No full interference or swept-volume test."
+  },
+  "STEP": {
+    "source": "C101_RAE2822.sc",
+    "source_sha256": "cdced44621594b9f55811ed3cfeef00ae62da8dfc3b402f0237fca82f73478fd",
+    "output": "C101_RAE2822_Members.step",
+    "step_sha256": "3de75cedf8e4d7df037960d42474bb2cf3265e308e0da60abd3c7c716b91777c",
+    "size_bytes": 19103909,
+    "schema": "ISO 10303-242",
+    "units": "mm",
+    "reader": "solidcraft-cli eval / SMLib, each_feature",
+    "reference_bodies_excluded": 14,
+    "structural_bodies_including_actuator_symbols": 526,
+    "hidden_members_included": 49,
+    "reopened_closed_positive_single_shell_solids": 526,
+    "matched_names": 526,
+    "matched_face_edge_vertex_counts": 526,
+    "timeline_errors": 0,
+    "timeline_warnings": 0,
+    "source_member_volume_sum_mm3": 121410775.99055763,
+    "step_member_volume_sum_mm3": 121410775.99055773,
+    "max_body_relative_volume_error": 1.2682972347235765e-12,
+    "max_body_relative_area_error": 2.747756194898045e-11,
+    "max_bbox_absolute_error_mm": 0.0,
+    "max_centroid_component_absolute_error_mm": 2.3587745090480894e-09,
+    "note": "The STEP contains static member geometry. Native feature history, materials and density assignments are not preserved. Volume sums allow for overlaps and are not union volumes."
+  },
+  "limits": "Geometry and mesh checks only. Items can intersect. No stress, dynamics, gear clearance, kinematics or airworthiness verification."
+}
