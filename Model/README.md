@@ -46,6 +46,10 @@ The brake parts are in **07 | Ventral speed brake**. Cameras 25 and 26 show the 
 
 ## Simulator integration
 
+For **external cameras and traffic**, load only [the aircraft GLB](CASA_C101EB_Aguila_1.glb) and keep both static panels visible. For **interior cameras**, add [the cockpit GLB](Cockpit/C101_Instruments.glb) on demand. Follow the [telemetry setup](Cockpit/README.md#connect-a-simulator), [camera switching table](Cockpit/README.md#camera-switching) and [connection checks](Cockpit/README.md#verify-the-connection). Continue driving the aircraft animations below in both modes.
+
+### Exterior controls
+
 Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **seven independent clips**. The Blender preview combines all motion on one timeline. A default export of that timeline will lose the independent clip layout.
 
 1. Keep the node hierarchy, local pivots and original node names. Disable autoplay and looping. The GLB starts with gear down, flaps up, speed brake stowed and flight controls centred.

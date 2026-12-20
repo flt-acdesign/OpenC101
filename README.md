@@ -13,6 +13,11 @@ AI-generated models and engineering studies of the **CASA C-101 Aviojet**. The f
 
 Download and extract the wing package before opening **Inspect_Wing.html** in a WebGL 2 browser. The inspector works offline. You can isolate layers, cut a section, mirror the half-wing and look up element IDs. [SHA-256 checksums](SHA256SUMS) cover both packages and their source files.
 
+## Flight simulator setup
+
+- **External cameras and traffic** can use just the [aircraft GLB](Model/CASA_C101EB_Aguila_1.glb). Leave both simple panels visible and skip the detailed cockpit. The [camera switching table](Model/Cockpit/README.md#camera-switching) covers pilot, instructor and exterior views.
+- **Cockpit cameras** add the [interior GLB](Model/Cockpit/C101_Instruments.glb) on demand. Follow the [simulator quick start](Model/Cockpit/README.md#simulator-quick-start) to connect the [40 instrument inputs](Model/Cockpit/README.md#input-reference). The [Three.js example](Model/Cockpit/README.md#threejs-example) includes a complete test packet and camera callbacks.
+
 ## Aircraft
 
 The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens at the pilot station beneath the perforated metal canopy tube. Select **FlightData** and adjust **BankDeg** or **PitchDeg** under Custom Properties to move the attitude indicators. The [instrument assembly](Model/Cockpit/C101_Instruments.glb) is a separate load for the active cockpit camera. The inner frames and their sill rails stay fixed when switching seats. Exterior views keep the two static panels.

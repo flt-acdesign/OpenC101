@@ -1,10 +1,21 @@
 # C-101EB cockpit and flight instruments
 
+[Simulator quick start](#simulator-quick-start) · [Camera switching](#camera-switching) · [Input reference](#input-reference) · [Verify the connection](#verify-the-connection)
+
 [Open the offline bench](Inspect_Cockpit.html) · [Instrument GLB](C101_Instruments.glb) · [Input map](FlightData.json) · [Three.js adapter](FlightData.mjs) · [Aircraft guide](../README.md)
 
 [![Inside the pilot canopy](../Previews/Canopy.png)](../Previews/Canopy_detail.png)
 
 [Canopy detail](../Previews/Canopy_detail.png) · [Instructor canopy](../Previews/Canopy_instructor.png) · [Instrument panel](../Previews/Cockpit.png) · [Primary instruments](../Previews/Instruments.png)
+
+## Simulator quick start
+
+1. **Load the [aircraft GLB](../CASA_C101EB_Aguila_1.glb) once.** For chase cameras, flybys and traffic, this is the only file you need. Both seats have simple static panels. Continue driving the [seven aircraft animations](../README.md#simulator-integration) in every view.
+2. **Load [C101_Instruments.glb](C101_Instruments.glb) on the first interior view.** Attach it to the aircraft's scene root in aircraft coordinates. Use [camera switching](#camera-switching) to hide the static panel at the occupied seat. Keep the canopy fixed.
+3. **Connect your telemetry callback.** Translate the simulator's fields to the names and units in the [40-input table](#input-reference). Supply a complete state before the first cockpit frame. Follow [clip sampling](#connect-a-simulator) for any glTF engine or use the [Three.js example](#threejs-example).
+4. **On returning outside**, restore both static panels, detach the detailed assembly and skip cockpit animation work. Keep the latest telemetry so the instruments show current values when you re-enter.
+
+The host simulator supplies flight data and camera events. The offline viewer uses synthetic data. Changing a Blender camera or opening a GLB alone does not establish a telemetry connection.
 
 ## Try it locally
 
@@ -22,29 +33,53 @@ In Blender, expand **11 | Interior canopy** for the three inner bows, two hollow
 
 ## Camera switching
 
-Load [the main aircraft](../CASA_C101EB_Aguila_1.glb) first. It includes a static panel at each station. Load **C101_Instruments.glb** on first entering the cockpit. It contains a fixed canopy interior, one detailed panel, controls and side consoles, 40 independent animation clips, 87 moving nodes and one embedded 4096 × 4096 [instrument atlas](C101_Instrument_Faces.png). Keep it as a separate subtree in aircraft space. Keep the kit root and **CanopyStructure** fixed in aircraft coordinates. Apply the seat offset only to **InstrumentPanel**, relative to its original pilot position. The supplied adapter handles this. If updating an earlier integration that translated the whole cockpit, move that translation to the panel node to avoid shifting the frame.
+Keep the kit root and **CanopyStructure** fixed in aircraft coordinates. Apply the seat offset only to **InstrumentPanel**, relative to its original pilot position. The supplied adapter handles this. If updating an earlier integration that translated the whole cockpit, move that translation to the panel node to avoid shifting the frame.
 
-| View | InstrumentPanel offset in metres | PanelProxyFront | PanelProxyRear |
-| --- | --- | --- | --- |
-| Exterior or traffic aircraft | Omit or detach the whole kit | Visible | Visible |
-| Pilot | (0, 0, 0) | Hidden | Visible |
-| Instructor | (+1.390, +0.240, 0) | Visible | Hidden |
+| Camera key | Detailed kit | InstrumentPanel offset in metres | PanelProxyFront | PanelProxyRear | Cockpit mixer |
+| --- | --- | --- | --- | --- | --- |
+| `exterior` | Omit or detach | — | Visible | Visible | Skip |
+| `front` | Attach | (0, 0, 0) | Hidden | Visible | Update |
+| `rear` | Attach | (+1.390, +0.240, 0) | Visible | Hidden | Update |
 
 The offsets use native glTF axes. The nose points along −X, up is +Y and starboard is −Z. For the pilot canopy view, use (−2.999, 0.447, 0) looking toward (−3.688, 0.329, 0) with a 97° horizontal field of view. For a panel inspection, place the pilot camera at (−3.027, 0.407, 0) looking toward (−3.688, 0.112, 0). For the instructor, use (−1.685, 0.631, 0) looking toward (−2.298, 0.358, 0). Try a 45° vertical field of view and 0.005 m near plane. Raise the aim to see the runway.
 
-For simultaneous interior and exterior cameras, use a per-camera visibility mask or change views before each render. Only the active seat needs the detailed assembly. Exterior-only instances can skip loading its 218,042 triangles, 195 primitives, texture and animation buffers. The fixed canopy uses eight of these primitives. For an instruments-only display, hide the CanopyStructure node. Detaching a loaded assembly stops drawing it. To reclaim memory, release its geometry, materials and textures once no other instances share them.
+**External camera options**
+
+- **Exterior only or AI traffic** — Load just the base aircraft and leave both proxies visible. This skips the optional 218,042 triangles, 195 primitives, 4096 × 4096 [atlas](C101_Instrument_Faces.png) and cockpit animation buffers. The airframe keeps its full exterior geometry.
+- **Frequent camera changes** — Cache the kit after first use. Call `setView('exterior')` to remove its scene from the aircraft and restore both proxies. The adapter skips mixer updates outside. Detaching keeps the resources available for re-entry.
+- **Engine with fixed scene hierarchies** — Hide the entire kit root and all descendants from exterior passes, including **CanopyStructure**, and suspend its animation evaluation. Restore both proxies. If memory is tight, release unshared buffers, materials and textures after unloading the kit.
 
 ## Connect a simulator
 
-Each **clip name** in [FlightData.json](FlightData.json) is also a Blender custom property and an adapter key. The GLB repeats the unit, range and preview value in each animation's `extras`. For each input, clamp the value to its range, then seek the clip to **(value − min) / (max − min) seconds**. Use full weight, disable autoplay and looping, and hold the final pose at 1 s. Use a separate time cursor per clip. Keep tracks restricted to their listed nodes and preserve child transforms. Preserve LINEAR quaternion interpolation and STEP drum changes when importing. Retain the intermediate rotations on the clock and altimeter.
+### Map your flight data
 
-For example, level bank and pitch each sample at 0.5 s. A +30° bank samples at 0.58333 s, +10° pitch at 0.55556 s. At 8,420 ft use 0.1684 s. The primary and standby balls rotate about their own axes. Both heading cards inherit magnetic heading. Supply the selected course, bug and radio bearings as **absolute magnetic angles**. The course bar moves inside its rotating parent.
+Map each source field to the **case-sensitive** key in the [input reference](#input-reference). These conversions apply when the source uses SI units. Skip any conversion your simulator already performs.
 
-Use indicated values from your simulator. The pressure window and indicated altitude are independent, as are Mach and IAS. The host supplies corrections, radio tuning, valid navigation data and warning logic. Send switches as 0 or 1. Use hundredths for Mach and MHz, tenths for N1 and N2, and whole display units for the remaining drums. The adapter wraps cyclic inputs outside their ranges and retains previous values for absent or non-finite fields. Send a full state on entry to replace the demonstration pose.
+| Simulator reading | Cockpit input | Value to send |
+| --- | --- | --- |
+| Roll and pitch, radians | `BankDeg`, `PitchDeg` | Multiply by 180/π. Positive means right bank and nose up. Reverse any opposite source sign. |
+| Indicated airspeed, m/s | `IASkt` | Multiply by 3600/1852. Use IAS, since ground speed and true airspeed can differ. |
+| Altitude to display, m | `AltitudeFt` | Divide by 0.3048. Send the altimeter setting separately in `BaroHPa`. |
+| Climb rate, m/s | `VSI` | Multiply by 60/0.3048. Negate a positive-down vertical velocity first. |
+| Magnetic heading, degrees | `HeadingDeg` | Wrap into [0, 360). Supply absolute magnetic bearings, course and heading bug. |
+| Engine speed, fraction of rated speed | `N1`, `N2` | Multiply by 100. A ratio of 0.86 displays 86%. |
+| Gear and speed brake extension, percent | `Gear`, `SpeedBrake` | Divide by 100. Use measured extension from 0 stowed to 1 extended. |
+
+Keep aircraft attitude separate from control commands. For example, a steady bank can have `BankDeg = 30` with `StickX = 0`. Use the actual flap angle for `FlapDeg` and tailplane trim angle for `TrimDeg`. The host supplies sensor corrections, radio tuning, valid navigation data and warning logic.
+
+### Sample the clips
+
+Use the following steps for a custom engine. The [Three.js adapter](FlightData.mjs) performs this sampling internally and accepts values in the table's units.
+
+1. For each key in [FlightData.json](FlightData.json), find the cockpit animation with the same name. The range, units and demo value are also in the animation's `extras`.
+2. Wrap cyclic readings, clamp all others to the specified range, and seek each clip independently to **(value − min) / (max − min) seconds**. Disable autoplay and looping. Hold the last sample at 1 s. The simulator controls the rate of change.
+3. Apply each clip at full weight to its listed targets. Preserve local transforms, parent relationships, LINEAR quaternion interpolation, intermediate rotation keys and STEP drum changes. Both attitude balls use nested axes. The course bar moves inside the rotating course arrow.
+
+A level attitude samples both clips at 0.5 s. A +30° bank samples at 0.58333 s, +10° pitch at 0.55556 s, and 8,420 ft at 0.1684 s. For the same flaps at 15°, sample the cockpit `FlapDeg` at 0.5 s and the exterior `Flaps` at 1.5 s. Keep the two mixers separate, including the two clips named `SpeedBrake`.
 
 ### Three.js example
 
-Serve the extracted model folder over HTTP. The example uses a project configured for the `three` and `three/addons/` imports. Pass the same THREE instance to the adapter as the loader. The aircraft root may move freely in the world.
+Serve the extracted model folder over HTTP. Place this example in a module beside `CASA_C101EB_Aguila_1.glb`, with the page served from that folder. Use your existing Three.js scene and configure your project to resolve `three` and `three/addons/`. The two callback names below are examples. Connect them to your host's telemetry and view-change events.
 
 ```js
 import * as THREE from 'three';
@@ -53,33 +88,69 @@ import { bindCockpit } from './Cockpit/FlightData.mjs';
 
 const loader = new GLTFLoader();
 const aircraft = await loader.loadAsync('./CASA_C101EB_Aguila_1.glb');
-scene.add(aircraft.scene); // Your THREE.Scene
-let live, loading, desiredView = 'exterior';
+scene.add(aircraft.scene); // Your existing THREE.Scene
 
+let live, loading;
+let requested = 'exterior';
+let latest = {};
+
+// Call on every telemetry packet, including while outside or loading.
+function onFlightData(packet) {
+  Object.assign(latest, packet);
+  if (live && live.view !== 'exterior') live.update(latest);
+}
+
+// Call when your active camera changes. Await before drawing the new view.
 async function cameraChanged(view) {
-  desiredView = view;
+  requested = view;
   if (view === 'exterior') {
-    live?.setView(view);
+    live?.setView('exterior');
     return;
   }
-  loading ??= loader.loadAsync('./Cockpit/C101_Instruments.glb');
-  const kit = await loading;
-  live ??= bindCockpit(THREE, aircraft.scene, kit);
-  live.setView(desiredView);
+  if (!live) {
+    loading ??= loader.loadAsync('./Cockpit/C101_Instruments.glb');
+    try {
+      const kit = await loading;
+      live ??= bindCockpit(THREE, aircraft.scene, kit);
+    } catch (error) {
+      loading = undefined; // Allow another attempt on the next entry.
+      throw error;
+    }
+  }
+  live.setView(requested); // Another camera may have been selected during loading.
+  if (requested !== 'exterior') live.update(latest);
 }
 
-await cameraChanged('front'); // Also accepts 'rear' and 'exterior'
-function onFlightData(data) {
-  live?.update(data);
-}
+// One complete test packet. Replace it with your simulator's readings.
 onFlightData({
-  BankDeg: 30, PitchDeg: 10, AltitudeFt: 8420, BaroHPa: 1013,
-  HeadingDeg: 330, CourseDeg: 350, IASkt: 186, VSI: 1300,
-  MasterCaution: false, Gear: 0, FlapDeg: 0, SpeedBrake: 0
+  BankDeg: 30, PitchDeg: 10, Slip: 0, IASkt: 186, Mach: 0.31,
+  AltitudeFt: 8420, BaroHPa: 1013, VSI: 1300, HeadingDeg: 330,
+  HeadingBug: 345, CourseDeg: 350, Bearing1: 282, Bearing2: 40,
+  CDI: 0, Glideslope: 0, FDpitch: 0, FDroll: 0, DistanceNM: 23,
+  RadioMHz: 225, AoA: 9, LoadG: 1.15, N1: 86, N2: 91, ITT: 632,
+  OilPSI: 61, OilTemp: 76, FuelFlow: 530, FuelLb: 2540, HydPSI: 3030,
+  TimeSec: 36937, TrimDeg: 1.5, Gear: 0, FlapDeg: 0, SpeedBrake: 0,
+  MasterCaution: false, MasterWarning: false, FireLight: false,
+  Throttle: 0.75, StickX: 0, StickY: 0
 });
+await cameraChanged('front'); // Also accepts 'rear' and 'exterior'.
 ```
 
-Call `onFlightData` with the latest readings before rendering. The adapter manages the proxies and pauses its mixer in exterior view. Call `live.detach()` before discarding the binding. Use a separate mixer for [aircraft motion](../README.md#simulator-integration). Feed the same measured gear extension, flap angle, brake extension and trim position to both mixers using their respective time scales.
+Call `onFlightData` from your simulator's update event. After the first complete packet you can send only changed keys. The adapter holds the last pose for absent or non-finite fields. Use 0 or 1 for switches, or booleans in Three.js. Display precision is 0.01 for Mach and MHz, 0.1 for N1 and N2, and whole units for the other drums.
+
+Use `cameraChanged('exterior')` for routine switches. Reserve `live.detach()` for final teardown, then discard the binding. For simultaneous camera passes, prepare the kit first and synchronously call `live.setView(...)` before each pass. Apply `live.update(latest)` before drawing an interior pass. Restore the main camera's state after rendering an inset or mirror.
+
+## Verify the connection
+
+| Test | Expected result |
+| --- | --- |
+| Start in `exterior` without entering a seat | Only the base aircraft loads. Both static panels are visible. |
+| Use the test packet and enter `front` | The horizon rises to the right and drops below the aircraft symbol. The altitude reads 08420. Only the front proxy disappears. |
+| Switch to `rear` and back twice | The detailed panel changes seats without drifting. The canopy and both sill rails stay fixed. |
+| Switch to `exterior` and send `{ AltitudeFt: 10000, Gear: 1 }` | Both proxies return. The detailed cockpit contributes zero draws. The exterior aircraft continues to render. |
+| Re-enter `front` | The altitude immediately reads 10000 and three green gear lights appear. |
+
+If two dials overlap, check the active proxy's visibility. A moving canopy means the seat offset was applied to the whole kit. Repeating needle sweeps usually mean autoplay is still enabled.
 
 ## Input reference
 
