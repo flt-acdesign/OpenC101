@@ -2,11 +2,13 @@
 
 **E.25-23 · 79-23 · 2014 Torrejón scheme**
 
-Visual model for flight simulation · Revision 13 · Blender 5.3.1
+Visual model for flight simulation · Revision 14 · Blender 5.3.1
 
 [Blender master](CASA_C101EB_Aguila_1.blend) · [Animated GLB](CASA_C101EB_Aguila_1.glb) · [Offline viewer](Inspect_Aircraft.html) · [Simulator integration](#simulator-integration)
 
-[![Active pilot instruments](Previews/Cockpit.png)](Cockpit/README.md)
+[![Pilot station and perforated metal canopy frame](Previews/Canopy.png)](Cockpit/README.md#canopy-interior)
+
+[Canopy fittings](Previews/Canopy_detail.png) · [Instructor view](Previews/Canopy_instructor.png) · [Primary instruments](Previews/Instruments.png)
 
 [Flight instruments](Cockpit/README.md) · [Cockpit GLB](Cockpit/C101_Instruments.glb) · [40 flight inputs](Cockpit/FlightData.json) · [Cockpit viewer](Cockpit/Inspect_Cockpit.html) · [Instructor](Previews/Instructor.png) · [Tailplane fairing](Previews/Trim_fairing.png)
 
@@ -16,9 +18,9 @@ Visual model for flight simulation · Revision 13 · Blender 5.3.1
 
 ## Flight instruments
 
-Open **Cockpit/Inspect_Cockpit.html** after extracting the ZIP. Choose **Fly demo** to see a banked turn and changing air data. Select **Attitude**, **Navigation**, **Engine** or **Consoles** for close views. Any slider pauses the demo. Use **Exterior** to detach the detailed instruments.
+Open **Cockpit/Inspect_Cockpit.html** after extracting the ZIP. Choose **Canopy** or **Frame** to inspect the cockpit structure. Choose **Fly demo** to see a banked turn and changing air data. Select **Attitude**, **Navigation**, **Engine** or **Consoles** for close views. Any slider pauses the demo. Use **Exterior** to detach the detailed instruments.
 
-The [cockpit guide](Cockpit/README.md) includes seat offsets, clip sampling, an input table and a [Three.js adapter](Cockpit/FlightData.mjs). Only load the instrument GLB for an interior camera. The exterior GLB already includes static front and rear panels.
+The [cockpit guide](Cockpit/README.md) includes seat offsets, clip sampling, an input table and a [Three.js adapter](Cockpit/FlightData.mjs). Load the cockpit GLB for an interior camera. Keep **CanopyStructure** fixed and move only **InstrumentPanel** when switching seats. The exterior GLB already includes static front and rear panels.
 
 ## Inspect the animations
 
@@ -32,7 +34,7 @@ Extract the aircraft ZIP and open **Inspect_Aircraft.html** locally in a WebGL 2
 
 Open [the editable scene](CASA_C101EB_Aguila_1.blend) in Material Preview or Rendered view. The scene includes the packed textures and studio environment. No external scripts are required.
 
-The scene opens at the pilot station with **FlightData** selected. Expand **Object Properties → Custom Properties** and change **BankDeg** or **PitchDeg**. Select **C101_Controls** and set **cockpit_seat** to 1 for the pilot, 2 for the instructor or 0 for the exterior. Use camera 31 for the pilot, 32 for the instructor or 33 for a close view.
+The scene opens on the pilot canopy in camera 34 with **FlightData** selected. Expand **Object Properties → Custom Properties** and change **BankDeg** or **PitchDeg**. Select **C101_Controls** and set **cockpit_seat** to 1 for the pilot, 2 for the instructor or 0 for the exterior. Use 35 for the instructor canopy and 36–39 for the frame details. Use camera 31 for the pilot, 32 for the instructor or 33 for a close view.
 
 1. For the exterior demonstration, set **cockpit_seat** to 0 and **preview** to 1, select the **Preview** camera and start at **frame 420**. Press **Space** to watch the tailplane reach both stops and return to neutral. The complete preview runs for 600 frames at 30 fps. The first 420 frames preserve the earlier control sweep, with the speed brake extended at frame 373.
 2. Select **C101_Controls** in the Outliner and open **Object Properties → Custom Properties**. Set **preview** to **0** for manual control. Set **trim_deg** from **−2** to **+6.5**. Positive trim lowers the leading edge. Move **pitch** independently to operate the elevators.

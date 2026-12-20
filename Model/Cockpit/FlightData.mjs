@@ -57,6 +57,10 @@ export function sampleTime(key, raw) {
 // kit is the GLTFLoader result for C101_Instruments.glb. One instance per aircraft.
 export function bindCockpit(THREE, aircraftRoot, kit) {
   const detail = kit.scene;
+  // The bows stay in the aircraft frame. Only the instrument cluster follows the seat.
+  const panel = detail.getObjectByName('InstrumentPanel');
+  if (!panel) throw new Error('Missing C-101 InstrumentPanel');
+  const pilotAnchor = panel.position.clone();
   const front = aircraftRoot.getObjectByName('PanelProxyFront');
   const rear = aircraftRoot.getObjectByName('PanelProxyRear');
   const mixer = new THREE.AnimationMixer(detail);
@@ -85,8 +89,11 @@ export function bindCockpit(THREE, aircraftRoot, kit) {
       return;
     }
     if (detail.parent !== aircraftRoot) aircraftRoot.add(detail);
-    if (view === 'rear') detail.position.set(1.390, 0.240, 0);
-    else detail.position.set(0, 0, 0);
+    panel.position.copy(pilotAnchor);
+    if (view === 'rear') {
+      panel.position.x += 1.390;
+      panel.position.y += 0.240;
+    }
     mixer.update(0);
   }
 

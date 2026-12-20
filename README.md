@@ -15,9 +15,11 @@ Download and extract the wing package before opening **Inspect_Wing.html** in a 
 
 ## Aircraft
 
-The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens at the pilot station. Select **FlightData** and adjust **BankDeg** or **PitchDeg** under Custom Properties to move the attitude indicators. The [instrument assembly](Model/Cockpit/C101_Instruments.glb) is a separate load for the active cockpit camera. Exterior views keep the two static panels.
+The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens at the pilot station beneath the perforated metal canopy tube. Select **FlightData** and adjust **BankDeg** or **PitchDeg** under Custom Properties to move the attitude indicators. The [instrument assembly](Model/Cockpit/C101_Instruments.glb) is a separate load for the active cockpit camera. The inner frames and their sill rails stay fixed when switching seats. Exterior views keep the two static panels.
 
-[![Front panel and flight instruments](Model/Previews/Cockpit.png)](Model/Cockpit/README.md)
+[![Pilot station and canopy](Model/Previews/Canopy.png)](Model/Cockpit/README.md)
+
+[Perforated canopy tube and fittings](Model/Previews/Canopy_detail.png) · [Instructor station](Model/Previews/Canopy_instructor.png) · [Instrument panel](Model/Previews/Cockpit.png)
 
 Open **Cockpit/Inspect_Cockpit.html** from the extracted aircraft ZIP and choose **Fly demo**. The [cockpit guide](Model/Cockpit/README.md) covers the 40 inputs, seat switching, [machine-readable mapping](Model/Cockpit/FlightData.json) and [Three.js adapter](Model/Cockpit/FlightData.mjs).
 

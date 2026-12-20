@@ -1,4 +1,6 @@
 {
+  "seatOffsetTarget": "InstrumentPanel",
+  "fixed": "CanopyStructure",
   "asset": "C101_Instruments.glb",
   "sampleTimeSeconds": "(value - min) / (max - min)",
   "durationSeconds": 1,

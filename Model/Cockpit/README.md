@@ -1,30 +1,38 @@
-# C-101EB flight instruments
+# C-101EB cockpit and flight instruments
 
 [Open the offline bench](Inspect_Cockpit.html) · [Instrument GLB](C101_Instruments.glb) · [Input map](FlightData.json) · [Three.js adapter](FlightData.mjs) · [Aircraft guide](../README.md)
 
-[![Pilot station showing the attitude indicator, heading card, radio and engine instruments](../Previews/Cockpit.png)](../Previews/Instruments.png)
+[![Inside the pilot canopy](../Previews/Canopy.png)](../Previews/Canopy_detail.png)
+
+[Canopy detail](../Previews/Canopy_detail.png) · [Instructor canopy](../Previews/Canopy_instructor.png) · [Instrument panel](../Previews/Cockpit.png) · [Primary instruments](../Previews/Instruments.png)
 
 ## Try it locally
 
-Extract the aircraft package, then open **Cockpit/Inspect_Cockpit.html** in a WebGL 2 browser. Choose **Fly demo** for a synthetic rolling climb and descent. Choose **Level**, then **Attitude**, and try a +30° bank and +10° pitch. The horizon should rise to the right and move below the fixed aircraft symbol. **Approach** lowers the gear, lights the three green lamps and selects 30° of flap. Drag to orbit, scroll to zoom, or use **Fit view** to reset the camera.
+Extract the aircraft package, then open **Cockpit/Inspect_Cockpit.html** in a WebGL 2 browser. Choose **Canopy** to look forward or **Frame** to check the metal tube and its fasteners. Choose **Fly demo** for a synthetic rolling climb and descent. Choose **Level**, then **Attitude**, and try a +30° bank and +10° pitch. The horizon should rise to the right and move below the fixed aircraft symbol. **Approach** lowers the gear, lights the three green lamps and selects 30° of flap. Drag to orbit, scroll to zoom, or use **Fit view** to reset the camera.
 
-The bench isolates the detailed instrument assembly. **Exterior** detaches it, reports the remaining draw calls and suspends the data feed. Use **Open exterior viewer** for the separate aircraft and its seven control clips. The demo supplies synthetic values and stays offline.
+The bench shows just the optional canopy interior and instrument assembly. **Exterior** detaches it, reports the remaining draw calls and suspends the data feed. Use **Open exterior viewer** for the separate aircraft and its seven control clips. The demo supplies synthetic values and stays offline.
 
 In [Blender](../CASA_C101EB_Aguila_1.blend), select **FlightData** and expand **Object Properties → Custom Properties**. Change or keyframe any input below. The drivers work with automatic Python execution disabled. Set **C101_Controls → cockpit_seat** to 1 for the pilot, 2 for the [instructor](../Previews/Instructor.png), or 0 for the exterior. Cameras 31, 32 and 33 show the pilot, instructor and primary instruments. Select the corresponding camera separately. The exterior demonstration and flight data can be controlled independently.
 
+## Canopy interior
+
+The [forward view at 0:01](https://www.youtube.com/watch?v=YkQ7x_-nwRg&t=1s) shows the vent tube curving onto the sill. The [side view at 0:12](https://www.youtube.com/watch?v=YkQ7x_-nwRg&t=12s) and [sill fittings in the other clip](https://www.youtube.com/watch?v=RXHHEYUmUY4&t=1s) informed the mounts and seals. The interior follows the existing glazing, preserving the exterior livery.
+
+In Blender, expand **11 | Interior canopy** for the three inner bows, two hollow tubes, rails and clamps. Camera 34 shows the pilot view, 35 shows the instructor view, and 36–39 show the mounting details. Use seat 2 for cameras 35 and 38. The pilot tube has 152 openings and the instructor tube has 166. Each opening passes through the wall into the hollow core. The 21.2 mm outside diameter, approximately 17.6 mm pitch and hardware positions are visual estimates. The rear installation follows the front layout.
+
 ## Camera switching
 
-Load [the main aircraft](../CASA_C101EB_Aguila_1.glb) first. It includes a static panel at each station. Load **C101_Instruments.glb** on first entering the cockpit. It contains one detailed panel, controls and side consoles, 40 independent animation clips, 87 moving nodes and one embedded 4096 × 4096 [instrument atlas](C101_Instrument_Faces.png). Keep it as a separate subtree in aircraft space. Apply the offset to a wrapper above `InstrumentPanel`, which already includes the pilot mounting position.
+Load [the main aircraft](../CASA_C101EB_Aguila_1.glb) first. It includes a static panel at each station. Load **C101_Instruments.glb** on first entering the cockpit. It contains a fixed canopy interior, one detailed panel, controls and side consoles, 40 independent animation clips, 87 moving nodes and one embedded 4096 × 4096 [instrument atlas](C101_Instrument_Faces.png). Keep it as a separate subtree in aircraft space. Keep the kit root and **CanopyStructure** fixed in aircraft coordinates. Apply the seat offset only to **InstrumentPanel**, relative to its original pilot position. The supplied adapter handles this. If updating an earlier integration that translated the whole cockpit, move that translation to the panel node to avoid shifting the frame.
 
-| View | Instrument wrapper offset in metres | PanelProxyFront | PanelProxyRear |
+| View | InstrumentPanel offset in metres | PanelProxyFront | PanelProxyRear |
 | --- | --- | --- | --- |
-| Exterior or traffic aircraft | Omit or detach | Visible | Visible |
+| Exterior or traffic aircraft | Omit or detach the whole kit | Visible | Visible |
 | Pilot | (0, 0, 0) | Hidden | Visible |
 | Instructor | (+1.390, +0.240, 0) | Visible | Hidden |
 
-The offsets use native glTF axes. The nose points along −X, up is +Y and starboard is −Z. For a panel inspection, place the pilot camera at (−3.027, 0.407, 0) looking toward (−3.688, 0.112, 0). For the instructor, use (−1.685, 0.631, 0) looking toward (−2.298, 0.358, 0). Try a 45° vertical field of view and 0.005 m near plane. Raise the aim to see the runway.
+The offsets use native glTF axes. The nose points along −X, up is +Y and starboard is −Z. For the pilot canopy view, use (−2.999, 0.447, 0) looking toward (−3.688, 0.329, 0) with a 97° horizontal field of view. For a panel inspection, place the pilot camera at (−3.027, 0.407, 0) looking toward (−3.688, 0.112, 0). For the instructor, use (−1.685, 0.631, 0) looking toward (−2.298, 0.358, 0). Try a 45° vertical field of view and 0.005 m near plane. Raise the aim to see the runway.
 
-For simultaneous interior and exterior cameras, use a per-camera visibility mask or change views before each render. Only the active seat needs the detailed assembly. Exterior-only instances can skip loading its 94,772 triangles, 187 primitives, texture and animation buffers. Detaching a loaded assembly stops drawing it. To reclaim memory, release its geometry, materials and textures once no other instances share them.
+For simultaneous interior and exterior cameras, use a per-camera visibility mask or change views before each render. Only the active seat needs the detailed assembly. Exterior-only instances can skip loading its 218,042 triangles, 195 primitives, texture and animation buffers. The fixed canopy uses eight of these primitives. For an instruments-only display, hide the CanopyStructure node. Detaching a loaded assembly stops drawing it. To reclaim memory, release its geometry, materials and textures once no other instances share them.
 
 ## Connect a simulator
 
@@ -126,4 +134,4 @@ The [forward panel at 0:04](https://www.youtube.com/watch?v=RXHHEYUmUY4&t=4s) an
 
 The two stations share a representative panel. Dimensions, scale curves, limits and secondary switch positions are approximations. The named inputs animate the displays and controls. Other buttons, sight glass and labels are visual details. Use the simulator's avionics and system logic for operation.
 
-The [glTF report](validation.json) records zero issues. The 87 animated local transforms were compared against Blender at 115 states each. The checks included carry at 10,000 ft, independent pitch and bank, heading wrap and both seat offsets. The browser test covered all 40 input controls, demo playback, and zero detailed-panel draws in exterior mode. Integration with a particular simulator still needs testing.
+The canopy tubes and bows were checked for closed edges and clearance from the glazing. The [glTF report](validation.json) records zero issues. The 87 animated local transforms were compared against Blender at 115 states each. The checks included carry at 10,000 ft, independent pitch and bank, heading wrap and both seat offsets. The browser test covered all 40 input controls, demo playback, and zero detailed-panel draws in exterior mode. Integration with a particular simulator still needs testing.

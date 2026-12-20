@@ -4,6 +4,8 @@
 
 ### Added
 
+- Formed canopy bows, perforated metal tubes, clamped fittings and sill rails for both seats. The cockpit viewer includes Canopy and Frame views. Seat switching now moves only InstrumentPanel, keeping CanopyStructure fixed.
+
 - Optional C-101EB instrument assembly with 40 simulator inputs, moving primary and standby horizons, navigation cards, engine and flight gauges, digit drums, controls and telltales.
 - Pilot and instructor camera mounts, static exterior panels, Blender flight-data properties, an offline cockpit bench and a Three.js adapter with seat switching.
 

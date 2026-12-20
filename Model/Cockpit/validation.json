@@ -2,7 +2,7 @@
   "uri": "C101_Instruments.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-20T21:27:22.115Z",
+  "validatedAt": "2026-12-20T22:15:46.197Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -13,13 +13,13 @@
   },
   "info": {
     "version": "2.0",
-    "generator": "OpenC101 / flight instruments",
+    "generator": "OpenC101 / flight instruments and inner canopy",
     "resources": [
       {
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 6160788
+        "byteLength": 9380784
       },
       {
         "pointer": "/images/0",
@@ -36,14 +36,14 @@
       }
     ],
     "animationCount": 40,
-    "materialCount": 19,
+    "materialCount": 27,
     "hasMorphTargets": false,
     "hasSkins": false,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 187,
-    "totalVertexCount": 118946,
-    "totalTriangleCount": 94772,
+    "drawCallCount": 195,
+    "totalVertexCount": 222295,
+    "totalTriangleCount": 218042,
     "maxUVs": 1,
     "maxInfluences": 0,
     "maxAttributes": 3
