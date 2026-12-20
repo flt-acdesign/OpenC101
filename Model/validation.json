@@ -1,7 +1,8 @@
 {
+  "uri": "CASA_C101EB_Aguila_1.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-15T11:01:01.122Z",
+  "validatedAt": "2026-12-20T16:07:57.320Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -12,17 +13,18 @@
   },
   "info": {
     "version": "2.0",
-    "generator": "CASA C-101EB | Blender 5.3.1 | rigid control surfaces",
+    "generator": "OpenC101 / Blender 5.3.1 / independent control clips",
     "extensionsUsed": [
       "KHR_materials_clearcoat",
-      "KHR_materials_emissive_strength"
+      "KHR_materials_emissive_strength",
+      "KHR_materials_specular"
     ],
     "resources": [
       {
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 3167952
+        "byteLength": 14970304
       },
       {
         "pointer": "/images/0",
@@ -64,15 +66,15 @@
         }
       }
     ],
-    "animationCount": 5,
-    "materialCount": 20,
+    "animationCount": 6,
+    "materialCount": 43,
     "hasMorphTargets": false,
     "hasSkins": false,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 45,
-    "totalVertexCount": 56220,
-    "totalTriangleCount": 54188,
+    "drawCallCount": 131,
+    "totalVertexCount": 332629,
+    "totalTriangleCount": 485367,
     "maxUVs": 1,
     "maxInfluences": 0,
     "maxAttributes": 3

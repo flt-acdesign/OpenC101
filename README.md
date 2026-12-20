@@ -8,20 +8,24 @@ AI-generated models and engineering studies of the **CASA C-101 Aviojet**. The f
 
 | Package | Contents |
 | --- | --- |
-| [Aircraft ZIP](Downloads/CASA_C101EB_Aguila_1.zip?raw=1) | Blender 5.3.1 master, animated GLB, textures, renders and simulator guide |
+| [Aircraft ZIP](Downloads/CASA_C101EB_Aguila_1.zip?raw=1) | Blender 5.3.1 master, GLB with six animations, offline viewer, textures, renders and simulator guide |
 | [Wing ZIP](Downloads/C101_RAE2822_Wing.zip?raw=1) | JFEM-Boxer project, Nastran deck, full-span SolidCraft models, STEP, offline inspector, views and verification |
 
 Download and extract the wing package before opening **Inspect_Wing.html** in a WebGL 2 browser. The inspector works offline. You can isolate layers, cut a section, mirror the half-wing and look up element IDs. [SHA-256 checksums](SHA256SUMS) cover both packages and their source files.
 
 ## Aircraft
 
-Open the [Blender scene](Model/CASA_C101EB_Aguila_1.blend) to inspect the tandem cockpit, landing gear, markings and control surfaces. The [simulator GLB](Model/CASA_C101EB_Aguila_1.glb) contains 54,188 triangles and independent clips for the landing gear, flaps, ailerons, elevator and rudder. The [integration guide](Model/README.md) explains the axes, pivots, control inputs and timing.
+The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens on the **ventral speed brake** between the main wheels. Press **Space** to watch the plate fold into the fuselage. This revision also updates the nose, canopy, intake splitters, RAE 2822 wings and root fairings, rear fuselage, exhaust and rudder.
 
-| Clean configuration | Tandem cockpit |
+The [simulator GLB](Model/CASA_C101EB_Aguila_1.glb) has six independent clips for the speed brake, landing gear, flaps, ailerons, elevator and rudder. The [integration guide](Model/README.md#simulator-integration) gives the input ranges, time mappings and hinge hierarchy.
+
+Extract the aircraft ZIP and open **Inspect_Aircraft.html** in a WebGL 2 browser to test all six controls offline. Choose **Actuator** and **Cycle brake** to inspect the linkage.
+
+| Clean configuration | Speed brake extended |
 | --- | --- |
-| [![Aircraft in flight configuration](Model/Previews/Clean.png)](Model/Previews/Clean.png) | [![Tandem cockpit](Model/Previews/Tandem.png)](Model/Previews/Tandem.png) |
+| [![Aircraft in flight configuration](Model/Previews/Clean.png)](Model/Previews/Clean.png) | [![Ventral speed brake between the main wheels](Model/Previews/Speed_brake.png)](Model/Previews/Speed_brake.png) |
 
-[Final renders](Model/Previews/) · [Textures](Model/Textures/) · [Earlier modelling studies](Model/Studies/) · [GLB validation](Model/validation.json)
+[Tandem cockpit](Model/Previews/Tandem.png) · [Approach](Model/Previews/Approach.png) · [All renders](Model/Previews/) · [Textures](Model/Textures/) · [Earlier modelling studies](Model/Studies/) · [GLB validation](Model/validation.json)
 
 ## RAE 2822 wing
 
@@ -37,6 +41,6 @@ The [Boxer study](Wing/Boxer/C101_RAE2822.wingfem.json) represents the right hal
 
 ## Scope and credits
 
-The aircraft is a visual reconstruction. The wing is a separate engineering study with a replacement section and estimated structural details. Its fit to the simulator aircraft and landing gear has not been verified. No aerodynamic model, structural solution or airworthiness assessment is included.
+The aircraft is a visual reconstruction. The wing is a separate engineering study with RAE 2822 sections and estimated structural details. Its fit to the simulator aircraft and landing gear has not been verified. No aerodynamic model, structural solution or airworthiness assessment is included.
 
-The [aircraft guide](Model/README.md#reference-material) and [wing guide](Wing/README.md#geometry-and-construction) credit the drawings, photographs and airfoil data. The Blender scene packs the CC0 Studio environment by Greg Zaal of Poly Haven. The offline viewer includes the three.js MIT notice. See the [repository license](LICENSE).
+The [aircraft guide](Model/README.md#reference-material) and [wing guide](Wing/README.md#geometry-and-construction) credit the drawings, photographs and airfoil data. The Blender scene packs the CC0 Studio environment by Greg Zaal of Poly Haven. Both offline viewers include the three.js MIT notice. See the [repository license](LICENSE).
