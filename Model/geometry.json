@@ -1,19 +1,20 @@
 {
-  "nodes": 38,
-  "meshes": 36,
-  "materials": 43,
+  "nodes": 44,
+  "meshes": 41,
+  "materials": 47,
   "textures": 5,
   "images": 3,
-  "triangles": 485367,
-  "primitives": 131,
-  "bytes": 15073152,
+  "triangles": 519687,
+  "primitives": 144,
+  "bytes": 16053608,
   "clips": {
     "LandingGear": 11,
     "Flaps": 2,
     "Ailerons": 2,
     "Elevator": 2,
     "Rudder": 1,
-    "SpeedBrake": 3
+    "SpeedBrake": 3,
+    "TailplaneTrim": 1
   },
   "clip_duration_seconds": {
     "LandingGear": 3.0,
@@ -21,7 +22,8 @@
     "Ailerons": 2.0,
     "Elevator": 2.0,
     "Rudder": 2.0,
-    "SpeedBrake": 1.0
+    "SpeedBrake": 1.0,
+    "TailplaneTrim": 8.5
   },
   "bounds_blender_metres": [
     [
@@ -37,6 +39,6 @@
       2.5298473834991455
     ]
   ],
-  "verified_joint_samples": 3801,
+  "verified_joint_samples": 3982,
   "max_quaternion_error": 0.00014766159563959415
 }

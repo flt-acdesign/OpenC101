@@ -2,31 +2,39 @@
 
 **E.25-23 · 79-23 · 2014 Torrejón scheme**
 
-Visual model for flight simulation · Revision 11 · Blender 5.3.1
+Visual model for flight simulation · Revision 12 · Blender 5.3.1
 
 [Blender master](CASA_C101EB_Aguila_1.blend) · [Animated GLB](CASA_C101EB_Aguila_1.glb) · [Offline viewer](Inspect_Aircraft.html) · [Simulator integration](#simulator-integration)
 
-[![Águila 1 on approach with the ventral speed brake extended between the main wheels](Previews/Underside.png)](Previews/Underside.png)
+[![Rounded fixed fairing, moving root collar and pitch trim scale](Previews/Trim_fairing.png)](Previews/Trim_fairing.png)
+
+[Tailplane trim](#tailplane-trim) · [Ventral speed brake](#ventral-speed-brake) · [Underside](Previews/Underside.png)
 
 [Parked](Previews/Aguila_1.png) · [Gear up](Previews/Clean.png) · [Control check](Previews/Control_check.png) · [Profile](Previews/Profile.png) · [Tandem cabin](Previews/Tandem.png) · [Front panel](Previews/Cockpit.png)
 
 ## Inspect the animations
 
-Extract the aircraft ZIP and open **Inspect_Aircraft.html** locally in a WebGL 2 browser. The viewer embeds the supplied GLB and works offline. It opens with gear down, flaps at 30° and the brake extended. Click **Cycle brake**, then **Actuator** to watch the rod slide inside the cylinder. Use **Aircraft** for the full model. Drag to orbit and scroll to zoom.
+Extract the aircraft ZIP and open **Inspect_Aircraft.html** locally in a WebGL 2 browser. It embeds the supplied GLB and works offline.
+
+- Choose **Sweep trim** to watch the leading edge move past the scale on the fin. Choose **Fairing** or **Scale** for a close-up. Move **Pitch** during the sweep to check the elevators.
+- **Cycle brake** shows the ventral plate. Choose **Actuator** to watch the piston. **Reset** returns all seven controls to the parked pose.
+- Choose **Aircraft** for the full model. Drag to orbit and scroll to zoom.
 
 ## In Blender
 
 Open [the editable scene](CASA_C101EB_Aguila_1.blend) in Material Preview or Rendered view. The scene includes the packed textures and studio environment. No external scripts are required.
 
-1. The scene opens at **frame 373** with the speed brake extended. Press **Space** to watch it retract. Scrub **266–420** for both directions or play the complete 420-frame control sweep at 30 fps.
-2. For manual control, select **C101_Controls** in the Outliner and open **Object Properties → Custom Properties**. Set **preview** to **0**. Set **speedbrake** to **0** for flush, **0.5** for 22.5° or **1** for 45°. The plate and both actuator parts follow the same input.
-3. Adjust **gear** from 0 to 1, **flaps_deg** from 0 to 30 and **roll**, **pitch** and **yaw** from −1 to +1. You can keyframe these values. Set **preview** back to **1** to resume the demonstration.
+1. The scene opens at **frame 420** with neutral trim. Press **Space** to watch the tailplane reach both stops and return to neutral. The complete preview runs for 600 frames at 30 fps. The first 420 frames preserve the earlier control sweep, with the speed brake extended at frame 373.
+2. Select **C101_Controls** in the Outliner and open **Object Properties → Custom Properties**. Set **preview** to **0** for manual control. Set **trim_deg** from **−2** to **+6.5**. Positive trim lowers the leading edge. Move **pitch** independently to operate the elevators.
+3. Adjust **gear** and **speedbrake** from 0 to 1, **flaps_deg** from 0 to 30 and **roll**, **pitch** and **yaw** from −1 to +1. You can keyframe these values. Set **preview** back to **1** to resume the demonstration.
+
+The common pivot is in **08 | Tailplane trim**. Cameras 28, 29 and 30 show the tailplane, the scale and the fairing. Frame 452 shows full nose-down trim, frame 530 full nose-up trim and frame 600 neutral.
 
 The brake parts are in **07 | Ventral speed brake**. Cameras 25 and 26 show the plate and actuator. For the stowed view, set **preview**, **gear** and **speedbrake** to 0 and use camera 27.
 
 ## Simulator integration
 
-Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **six independent clips**. The Blender preview combines all motion on one timeline. A default export of that timeline will lose the independent clip layout.
+Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **seven independent clips**. The Blender preview combines all motion on one timeline. A default export of that timeline will lose the independent clip layout.
 
 1. Keep the node hierarchy, local pivots and original node names. Disable autoplay and looping. The GLB starts with gear down, flaps up, speed brake stowed and flight controls centred.
 2. Read the actual position of each control from the simulator. Clamp it to the input range below. Evaluate each clip at its own time in **seconds** with full weight. The clips contain absolute local rotations and have disjoint target nodes. If your engine blends poses, mask each clip to its own targets.
@@ -34,12 +42,34 @@ Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **six independ
 
 | GLB clip | Input | Sample time | Duration | Motion |
 | --- | --- | --- | --- | --- |
+| `TailplaneTrim` | Nose-up trim d in degrees ∈ [−2, +6.5] | 2 + d | 8.5 s | 0 s nose down, **2 s neutral**, 8.5 s nose up. Both elevators follow the tailplane. |
 | `SpeedBrake` | Extension b ∈ [0, 1] | b | 1 s | 0 s flush, 0.5 s half open, 1 s fully extended at 45°. |
 | `LandingGear` | Extension g ∈ [0, 1] | 3 × g | 3 s | 0 s stowed, 3 s down. Drives the legs, doors and actuators together. |
 | `Flaps` | Degrees f ∈ [0, 30] | f ÷ 10 | 3 s | 0 s clean, 1 s takeoff, 3 s landing. Both trailing edges move down. |
 | `Ailerons` | Roll r ∈ [−1, 1] | 1 + r | 2 s | 0 s left, **1 s neutral**, 2 s right. Full right raises the right aileron 24° and lowers the left 17°. |
 | `Elevator` | Pitch p ∈ [−1, 1] | 1 + p | 2 s | 0 s nose down, **1 s neutral**, 2 s nose up. Travel ±20°. |
 | `Rudder` | Yaw y ∈ [−1, 1] | 1 + y | 2 s | 0 s left, **1 s neutral**, 2 s right. Travel ±20°. |
+
+### Tailplane trim
+
+| −2° nose-down trim | +6.5° nose-up trim |
+| --- | --- |
+| [![Leading edge raised](Previews/Trim_down.png)](Previews/Trim_down.png) | [![Leading edge lowered](Previews/Trim_up.png)](Previews/Trim_up.png) |
+
+Sample `TailplaneTrim` at **2 seconds for neutral**. The two travel limits are asymmetric. If the simulator provides actual stabilizer incidence with a positive leading-edge-up convention, negate that angle to get `trim_deg`. If it reports a signed trim command from −1 to +1 with zero at neutral and positive nose-up, use this mapping.
+
+```python
+u = max(-1.0, min(1.0, trim_command))
+trim_deg = u * (6.5 if u >= 0 else 2.0)
+trim_seconds = 2.0 + trim_deg
+elevator_seconds = 1.0 + max(-1.0, min(1.0, pitch_command))
+```
+
+Use the simulator's actual trim position when available. The [C-101EB simulation manual, pp. 16 and 46](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/316966/manuals/DCS_C-101EB_Flight_Manual_EN.pdf?t=1727212356#page=46) describes the asymmetric range and speed brake compensation. If the simulator models that compensation, pass the resulting position once. The GLB keeps `SpeedBrake` independent. The clip's 8.5 seconds encode angle, with one second per degree. Set the physical trim rate in the host.
+
+Keep `TailplaneTrim` under `Airframe`. Its transverse axis passes through **(4.425, 0.664, 0) m** in glTF world coordinates, about **90 mm forward of the inboard elevator hinge**. Pivot placement, fairing contours and the [trim scale](Previews/Trim_scale.png) are visual estimates. The stabilizers, tip caps, hinge covers and both elevator pivots are children of `TailplaneTrim`. The fairing and scale remain fixed.
+
+**Integration check** — Hold `Elevator` at 1 s and sweep `TailplaneTrim` from 0 to 8.5 s. Both halves should rotate together. Hold trim at either stop and sweep `Elevator` from 0 to 2 s. Only the elevators should move relative to the stabilizer. Applying trim again to the elevator channels would double the motion.
 
 ### Ventral speed brake
 
@@ -74,12 +104,13 @@ For a starting forward cockpit view in native glTF coordinates, place the eye ne
 
 ## Scope and verification
 
-This is a full-detail visual reconstruction. The [mesh report](geometry.json) lists 485,367 triangles, 36 meshes and 131 primitives. Five glTF texture entries use three embedded PNG images. Preserve alpha blending on the canopy and alpha masking on the markings. Benchmark the single level of detail in the target simulator, especially for formation flight.
+This is a full-detail visual reconstruction. The [mesh report](geometry.json) lists 519,687 triangles, 41 meshes and 144 primitives. Five glTF texture entries use three embedded PNG images. Preserve alpha blending on the canopy and alpha masking on the markings. Benchmark the single level of detail in the target simulator, especially for formation flight.
 
 The aircraft uses RAE 2822 wing sections. The airframe shape, internal linkages, speed brake openings, retraction timing, instrument layout and small insignia are approximations. The cockpit has static gauges. The host simulator supplies avionics, input bindings, flight dynamics, speed brake drag and pitching moment, and any collision model.
 
 - Blender reopened the master with automatic script execution disabled. Checks at 91 gear and 91 brake positions found about 26 mm minimum lateral clearance from the main gear and doors. At full travel the plate clears the nominal ground plane by about 0.36 m.
-- Across 181 positions for each of 21 joints, the largest difference between the exported rotations and the Blender rig was under 0.017°. The speed brake linkage was checked at 1,001 inputs.
+- The tailplane cleared the fin, rudder and fuselage at 35 trim positions with three elevator settings each. The GLB was checked at 851 trim inputs.
+- Across 181 positions for each of 22 joints, the largest difference between the exported rotations and the Blender rig was under 0.017°. The speed brake linkage was checked at 1,001 inputs.
 - The [Khronos glTF validator](validation.json) reported zero issues. The offline viewer was tested in Chrome with the same GLB. No specific flight simulator was tested.
 
 ## Reference material

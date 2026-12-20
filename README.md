@@ -8,24 +8,24 @@ AI-generated models and engineering studies of the **CASA C-101 Aviojet**. The f
 
 | Package | Contents |
 | --- | --- |
-| [Aircraft ZIP](Downloads/CASA_C101EB_Aguila_1.zip?raw=1) | Blender 5.3.1 master, GLB with six animations, offline viewer, textures, renders and simulator guide |
+| [Aircraft ZIP](Downloads/CASA_C101EB_Aguila_1.zip?raw=1) | Blender 5.3.1 master, GLB with seven animations, offline viewer, textures, renders and simulator guide |
 | [Wing ZIP](Downloads/C101_RAE2822_Wing.zip?raw=1) | JFEM-Boxer project, Nastran deck, full-span SolidCraft models, STEP, offline inspector, views and verification |
 
 Download and extract the wing package before opening **Inspect_Wing.html** in a WebGL 2 browser. The inspector works offline. You can isolate layers, cut a section, mirror the half-wing and look up element IDs. [SHA-256 checksums](SHA256SUMS) cover both packages and their source files.
 
 ## Aircraft
 
-The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens on the **ventral speed brake** between the main wheels. Press **Space** to watch the plate fold into the fuselage. This revision also updates the nose, canopy, intake splitters, RAE 2822 wings and root fairings, rear fuselage, exhaust and rudder.
+The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens on the **trimmable horizontal stabilizer**. Press **Space** to see it move through both limits. The elevators travel with it and rotate independently. A rounded fairing on each side of the fin covers the moving roots.
 
-The [simulator GLB](Model/CASA_C101EB_Aguila_1.glb) has six independent clips for the speed brake, landing gear, flaps, ailerons, elevator and rudder. The [integration guide](Model/README.md#simulator-integration) gives the input ranges, time mappings and hinge hierarchy.
+The [simulator GLB](Model/CASA_C101EB_Aguila_1.glb) has seven independent clips for tailplane trim, elevator, ailerons, rudder, flaps, landing gear and the ventral speed brake. The [integration guide](Model/README.md#simulator-integration) gives the input ranges, time mappings and hinge hierarchy.
 
-Extract the aircraft ZIP and open **Inspect_Aircraft.html** in a WebGL 2 browser to test all six controls offline. Choose **Actuator** and **Cycle brake** to inspect the linkage.
+Extract the aircraft ZIP and open **Inspect_Aircraft.html** in a WebGL 2 browser. Choose **Sweep trim** to inspect the [tailplane](Model/README.md#tailplane-trim) or **Cycle brake** to see the [speed brake](Model/README.md#ventral-speed-brake). All seven controls work offline.
 
-| Clean configuration | Speed brake extended |
+| Tailplane trim | Speed brake extended |
 | --- | --- |
-| [![Aircraft in flight configuration](Model/Previews/Clean.png)](Model/Previews/Clean.png) | [![Ventral speed brake between the main wheels](Model/Previews/Speed_brake.png)](Model/Previews/Speed_brake.png) |
+| [![Tailplane fairing and scale](Model/Previews/Trim_fairing.png)](Model/Previews/Trim_fairing.png) | [![Ventral speed brake between the main wheels](Model/Previews/Speed_brake.png)](Model/Previews/Speed_brake.png) |
 
-[Tandem cockpit](Model/Previews/Tandem.png) · [Approach](Model/Previews/Approach.png) · [All renders](Model/Previews/) · [Textures](Model/Textures/) · [Earlier modelling studies](Model/Studies/) · [GLB validation](Model/validation.json)
+[Clean configuration](Model/Previews/Clean.png) · [Tandem cockpit](Model/Previews/Tandem.png) · [Approach](Model/Previews/Approach.png) · [All renders](Model/Previews/) · [Textures](Model/Textures/) · [Earlier modelling studies](Model/Studies/) · [GLB validation](Model/validation.json)
 
 ## RAE 2822 wing
 
