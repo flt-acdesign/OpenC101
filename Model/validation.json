@@ -2,7 +2,7 @@
   "uri": "CASA_C101EB_Aguila_1.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-20T16:41:47.261Z",
+  "validatedAt": "2026-12-20T21:27:22.530Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -72,7 +72,7 @@
     "hasSkins": false,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 144,
+    "drawCallCount": 148,
     "totalVertexCount": 352089,
     "totalTriangleCount": 519687,
     "maxUVs": 1,

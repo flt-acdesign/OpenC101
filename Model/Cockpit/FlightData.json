@@ -1,0 +1,819 @@
+{
+  "asset": "C101_Instruments.glb",
+  "sampleTimeSeconds": "(value - min) / (max - min)",
+  "durationSeconds": 1,
+  "loop": false,
+  "front": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "hide": "PanelProxyFront"
+  },
+  "rear": {
+    "offset": [
+      1.39,
+      0.24,
+      0
+    ],
+    "hide": "PanelProxyRear"
+  },
+  "inputs": {
+    "BankDeg": {
+      "unit": "deg",
+      "min": -180,
+      "max": 180,
+      "initial": 22,
+      "label": "Bank right",
+      "targets": [
+        {
+          "node": "ADIRoll",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "StandbyRoll",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "PitchDeg": {
+      "unit": "deg",
+      "min": -90,
+      "max": 90,
+      "initial": 8,
+      "label": "Pitch up",
+      "targets": [
+        {
+          "node": "ADISphere",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "StandbySphere",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "Slip": {
+      "unit": "ratio",
+      "min": -1,
+      "max": 1,
+      "initial": -0.12,
+      "label": "Slip ball right",
+      "targets": [
+        {
+          "node": "SlipBall",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "IASkt": {
+      "unit": "kt",
+      "min": 0,
+      "max": 500,
+      "initial": 186,
+      "label": "Indicated airspeed",
+      "targets": [
+        {
+          "node": "IASNeedle",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "StandbyAirspeed",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "Mach": {
+      "unit": "Mach",
+      "min": 0,
+      "max": 1.2,
+      "initial": 0.31,
+      "label": "Mach number",
+      "targets": [
+        {
+          "node": "MachDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "MachDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "MachDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "AltitudeFt": {
+      "unit": "ft",
+      "min": 0,
+      "max": 50000,
+      "initial": 8420,
+      "label": "Pressure altitude",
+      "targets": [
+        {
+          "node": "AltDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "AltDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "AltDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "AltDigit3",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "AltDigit4",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "AltHundreds",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "StandbyAltFine",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "StandbyAltCoarse",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "VSI": {
+      "unit": "ft/min",
+      "min": -6000,
+      "max": 6000,
+      "initial": 1300,
+      "label": "Vertical speed",
+      "targets": [
+        {
+          "node": "VerticalSpeed",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "HeadingDeg": {
+      "unit": "deg",
+      "min": 0,
+      "max": 360,
+      "initial": 327,
+      "label": "Magnetic heading",
+      "targets": [
+        {
+          "node": "HSICard",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "RMICard",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "CourseDeg": {
+      "unit": "deg",
+      "min": 0,
+      "max": 360,
+      "initial": 348,
+      "label": "Selected course",
+      "targets": [
+        {
+          "node": "CourseArrow",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "CourseDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "CourseDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "CourseDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "Bearing1": {
+      "unit": "deg",
+      "min": 0,
+      "max": 360,
+      "initial": 282,
+      "label": "Bearing 1",
+      "targets": [
+        {
+          "node": "RMIBearing1",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "Bearing2": {
+      "unit": "deg",
+      "min": 0,
+      "max": 360,
+      "initial": 40,
+      "label": "Bearing 2",
+      "targets": [
+        {
+          "node": "RMIBearing2",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "CDI": {
+      "unit": "ratio",
+      "min": -1,
+      "max": 1,
+      "initial": 0.21,
+      "label": "Course deviation right",
+      "targets": [
+        {
+          "node": "CourseBar",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "Glideslope": {
+      "unit": "ratio",
+      "min": -1,
+      "max": 1,
+      "initial": 0.33,
+      "label": "Glideslope up",
+      "targets": [
+        {
+          "node": "GlidePointer",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "FDpitch": {
+      "unit": "ratio",
+      "min": -1,
+      "max": 1,
+      "initial": 0.16,
+      "label": "Pitch command up",
+      "targets": [
+        {
+          "node": "ADIcommandPitch",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "FDroll": {
+      "unit": "ratio",
+      "min": -1,
+      "max": 1,
+      "initial": -0.18,
+      "label": "Roll command right",
+      "targets": [
+        {
+          "node": "ADIcommandRoll",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "AoA": {
+      "unit": "deg",
+      "min": 0,
+      "max": 40,
+      "initial": 9,
+      "label": "Angle of attack",
+      "targets": [
+        {
+          "node": "Alpha",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "LoadG": {
+      "unit": "g",
+      "min": -5,
+      "max": 10,
+      "initial": 1.1,
+      "label": "Load factor",
+      "targets": [
+        {
+          "node": "GmeterPointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "N1": {
+      "unit": "%",
+      "min": 0,
+      "max": 110,
+      "initial": 86,
+      "label": "Fan N1",
+      "targets": [
+        {
+          "node": "N1Pointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "N1Digit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "N1Digit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "N1Digit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "N2": {
+      "unit": "%",
+      "min": 0,
+      "max": 110,
+      "initial": 91,
+      "label": "Core N2",
+      "targets": [
+        {
+          "node": "N2Pointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "N2Digit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "N2Digit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "N2Digit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "ITT": {
+      "unit": "°C",
+      "min": 0,
+      "max": 1000,
+      "initial": 632,
+      "label": "Turbine temperature",
+      "targets": [
+        {
+          "node": "ITTPointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "ITTDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "ITTDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "ITTDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "OilPSI": {
+      "unit": "psi",
+      "min": 0,
+      "max": 100,
+      "initial": 61,
+      "label": "Oil pressure",
+      "targets": [
+        {
+          "node": "OilPPointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "OilTemp": {
+      "unit": "°C",
+      "min": -50,
+      "max": 150,
+      "initial": 76,
+      "label": "Oil temperature",
+      "targets": [
+        {
+          "node": "OilTPointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "FuelFlow": {
+      "unit": "lb/h",
+      "min": 0,
+      "max": 2000,
+      "initial": 530,
+      "label": "Fuel flow",
+      "targets": [
+        {
+          "node": "FlowPointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "FlowDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "FlowDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "FlowDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "FlowDigit3",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "FuelLb": {
+      "unit": "lb",
+      "min": 0,
+      "max": 5000,
+      "initial": 2540,
+      "label": "Fuel remaining",
+      "targets": [
+        {
+          "node": "FuelPointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "FuelDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "FuelDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "FuelDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "FuelDigit3",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "HydPSI": {
+      "unit": "psi",
+      "min": 0,
+      "max": 4500,
+      "initial": 3030,
+      "label": "Hydraulic pressure",
+      "targets": [
+        {
+          "node": "HydPointer",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "TimeSec": {
+      "unit": "s",
+      "min": 0,
+      "max": 43200,
+      "initial": 36937,
+      "label": "Clock, seconds since 12",
+      "targets": [
+        {
+          "node": "ClockHour",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "ClockMinute",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "ClockSecond",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "TrimDeg": {
+      "unit": "deg",
+      "min": -2,
+      "max": 6.5,
+      "initial": 1.5,
+      "label": "Tailplane trim",
+      "targets": [
+        {
+          "node": "TrimIndex",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "Gear": {
+      "unit": "ratio",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "label": "Gear extension",
+      "targets": [
+        {
+          "node": "DownLamp1",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "DownLamp0",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "DownLamp2",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": "GearLever",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "FlapDeg": {
+      "unit": "deg",
+      "min": 0,
+      "max": 30,
+      "initial": 0,
+      "label": "Flap angle",
+      "targets": [
+        {
+          "node": "FlapIndex",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "SpeedBrake": {
+      "unit": "ratio",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "label": "Speed brake",
+      "targets": [
+        {
+          "node": "BrakeIndex",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "MasterCaution": {
+      "unit": "bool",
+      "min": 0,
+      "max": 1,
+      "initial": 1,
+      "label": "Master caution",
+      "targets": [
+        {
+          "node": "CautionLamp",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "MasterWarning": {
+      "unit": "bool",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "label": "Master warning",
+      "targets": [
+        {
+          "node": "WarningLamp",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "FireLight": {
+      "unit": "bool",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "label": "Fire annunciator",
+      "targets": [
+        {
+          "node": "FireLamp",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "DistanceNM": {
+      "unit": "NM",
+      "min": 0,
+      "max": 999,
+      "initial": 23,
+      "label": "DME distance",
+      "targets": [
+        {
+          "node": "DMEDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "DMEDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "DMEDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "HeadingBug": {
+      "unit": "deg",
+      "min": 0,
+      "max": 360,
+      "initial": 358,
+      "label": "Selected heading",
+      "targets": [
+        {
+          "node": "HeadingSelector",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "BaroHPa": {
+      "unit": "hPa",
+      "min": 950,
+      "max": 1050,
+      "initial": 1013,
+      "label": "Altimeter setting",
+      "targets": [
+        {
+          "node": "BaroDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "BaroDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "BaroDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "BaroDigit3",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "RadioMHz": {
+      "unit": "MHz",
+      "min": 118,
+      "max": 399.99,
+      "initial": 225,
+      "label": "Radio frequency",
+      "targets": [
+        {
+          "node": "RadioMHzDigit0",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "RadioMHzDigit1",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "RadioMHzDigit2",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "RadioMHzDigit3",
+          "path": "rotation",
+          "interpolation": "STEP"
+        },
+        {
+          "node": "RadioMHzDigit4",
+          "path": "rotation",
+          "interpolation": "STEP"
+        }
+      ]
+    },
+    "Throttle": {
+      "unit": "ratio",
+      "min": 0,
+      "max": 1,
+      "initial": 0.75,
+      "label": "Throttle forward",
+      "targets": [
+        {
+          "node": "PowerLever",
+          "path": "translation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "StickX": {
+      "unit": "ratio",
+      "min": -1,
+      "max": 1,
+      "initial": 0,
+      "label": "Roll input right",
+      "targets": [
+        {
+          "node": "StickBank",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    "StickY": {
+      "unit": "ratio",
+      "min": -1,
+      "max": 1,
+      "initial": 0,
+      "label": "Pitch input aft",
+      "targets": [
+        {
+          "node": "StickPitch",
+          "path": "rotation",
+          "interpolation": "LINEAR"
+        }
+      ]
+    }
+  }
+}

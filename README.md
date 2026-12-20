@@ -8,14 +8,18 @@ AI-generated models and engineering studies of the **CASA C-101 Aviojet**. The f
 
 | Package | Contents |
 | --- | --- |
-| [Aircraft ZIP](Downloads/CASA_C101EB_Aguila_1.zip?raw=1) | Blender 5.3.1 master, GLB with seven animations, offline viewer, textures, renders and simulator guide |
+| [Aircraft ZIP](Downloads/CASA_C101EB_Aguila_1.zip?raw=1) | Blender 5.3.1 master, exterior GLB with seven animations, cockpit GLB with 40 flight inputs, offline viewers, textures, renders and simulator guide |
 | [Wing ZIP](Downloads/C101_RAE2822_Wing.zip?raw=1) | JFEM-Boxer project, Nastran deck, full-span SolidCraft models, STEP, offline inspector, views and verification |
 
 Download and extract the wing package before opening **Inspect_Wing.html** in a WebGL 2 browser. The inspector works offline. You can isolate layers, cut a section, mirror the half-wing and look up element IDs. [SHA-256 checksums](SHA256SUMS) cover both packages and their source files.
 
 ## Aircraft
 
-The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens on the **trimmable horizontal stabilizer**. Press **Space** to see it move through both limits. The elevators travel with it and rotate independently. A rounded fairing on each side of the fin covers the moving roots.
+The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens at the pilot station. Select **FlightData** and adjust **BankDeg** or **PitchDeg** under Custom Properties to move the attitude indicators. The [instrument assembly](Model/Cockpit/C101_Instruments.glb) is a separate load for the active cockpit camera. Exterior views keep the two static panels.
+
+[![Front panel and flight instruments](Model/Previews/Cockpit.png)](Model/Cockpit/README.md)
+
+Open **Cockpit/Inspect_Cockpit.html** from the extracted aircraft ZIP and choose **Fly demo**. The [cockpit guide](Model/Cockpit/README.md) covers the 40 inputs, seat switching, [machine-readable mapping](Model/Cockpit/FlightData.json) and [Three.js adapter](Model/Cockpit/FlightData.mjs).
 
 The [simulator GLB](Model/CASA_C101EB_Aguila_1.glb) has seven independent clips for tailplane trim, elevator, ailerons, rudder, flaps, landing gear and the ventral speed brake. The [integration guide](Model/README.md#simulator-integration) gives the input ranges, time mappings and hinge hierarchy.
 
@@ -43,4 +47,4 @@ The [Boxer study](Wing/Boxer/C101_RAE2822.wingfem.json) represents the right hal
 
 The aircraft is a visual reconstruction. The wing is a separate engineering study with RAE 2822 sections and estimated structural details. Its fit to the simulator aircraft and landing gear has not been verified. No aerodynamic model, structural solution or airworthiness assessment is included.
 
-The [aircraft guide](Model/README.md#reference-material) and [wing guide](Wing/README.md#geometry-and-construction) credit the drawings, photographs and airfoil data. The Blender scene packs the CC0 Studio environment by Greg Zaal of Poly Haven. Both offline viewers include the three.js MIT notice. See the [repository license](LICENSE).
+The [aircraft guide](Model/README.md#reference-material) and [wing guide](Wing/README.md#geometry-and-construction) credit the drawings, photographs and airfoil data. The Blender scene packs the CC0 Studio environment by Greg Zaal of Poly Haven. All offline viewers include the three.js MIT notice. See the [repository license](LICENSE).

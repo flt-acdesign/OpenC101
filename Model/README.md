@@ -2,15 +2,23 @@
 
 **E.25-23 · 79-23 · 2014 Torrejón scheme**
 
-Visual model for flight simulation · Revision 12 · Blender 5.3.1
+Visual model for flight simulation · Revision 13 · Blender 5.3.1
 
 [Blender master](CASA_C101EB_Aguila_1.blend) · [Animated GLB](CASA_C101EB_Aguila_1.glb) · [Offline viewer](Inspect_Aircraft.html) · [Simulator integration](#simulator-integration)
 
-[![Rounded fixed fairing, moving root collar and pitch trim scale](Previews/Trim_fairing.png)](Previews/Trim_fairing.png)
+[![Active pilot instruments](Previews/Cockpit.png)](Cockpit/README.md)
+
+[Flight instruments](Cockpit/README.md) · [Cockpit GLB](Cockpit/C101_Instruments.glb) · [40 flight inputs](Cockpit/FlightData.json) · [Cockpit viewer](Cockpit/Inspect_Cockpit.html) · [Instructor](Previews/Instructor.png) · [Tailplane fairing](Previews/Trim_fairing.png)
 
 [Tailplane trim](#tailplane-trim) · [Ventral speed brake](#ventral-speed-brake) · [Underside](Previews/Underside.png)
 
 [Parked](Previews/Aguila_1.png) · [Gear up](Previews/Clean.png) · [Control check](Previews/Control_check.png) · [Profile](Previews/Profile.png) · [Tandem cabin](Previews/Tandem.png) · [Front panel](Previews/Cockpit.png)
+
+## Flight instruments
+
+Open **Cockpit/Inspect_Cockpit.html** after extracting the ZIP. Choose **Fly demo** to see a banked turn and changing air data. Select **Attitude**, **Navigation**, **Engine** or **Consoles** for close views. Any slider pauses the demo. Use **Exterior** to detach the detailed instruments.
+
+The [cockpit guide](Cockpit/README.md) includes seat offsets, clip sampling, an input table and a [Three.js adapter](Cockpit/FlightData.mjs). Only load the instrument GLB for an interior camera. The exterior GLB already includes static front and rear panels.
 
 ## Inspect the animations
 
@@ -24,7 +32,9 @@ Extract the aircraft ZIP and open **Inspect_Aircraft.html** locally in a WebGL 2
 
 Open [the editable scene](CASA_C101EB_Aguila_1.blend) in Material Preview or Rendered view. The scene includes the packed textures and studio environment. No external scripts are required.
 
-1. The scene opens at **frame 420** with neutral trim. Press **Space** to watch the tailplane reach both stops and return to neutral. The complete preview runs for 600 frames at 30 fps. The first 420 frames preserve the earlier control sweep, with the speed brake extended at frame 373.
+The scene opens at the pilot station with **FlightData** selected. Expand **Object Properties → Custom Properties** and change **BankDeg** or **PitchDeg**. Select **C101_Controls** and set **cockpit_seat** to 1 for the pilot, 2 for the instructor or 0 for the exterior. Use camera 31 for the pilot, 32 for the instructor or 33 for a close view.
+
+1. For the exterior demonstration, set **cockpit_seat** to 0 and **preview** to 1, select the **Preview** camera and start at **frame 420**. Press **Space** to watch the tailplane reach both stops and return to neutral. The complete preview runs for 600 frames at 30 fps. The first 420 frames preserve the earlier control sweep, with the speed brake extended at frame 373.
 2. Select **C101_Controls** in the Outliner and open **Object Properties → Custom Properties**. Set **preview** to **0** for manual control. Set **trim_deg** from **−2** to **+6.5**. Positive trim lowers the leading edge. Move **pitch** independently to operate the elevators.
 3. Adjust **gear** and **speedbrake** from 0 to 1, **flaps_deg** from 0 to 30 and **roll**, **pitch** and **yaw** from −1 to +1. You can keyframe these values. Set **preview** back to **1** to resume the demonstration.
 
@@ -104,9 +114,9 @@ For a starting forward cockpit view in native glTF coordinates, place the eye ne
 
 ## Scope and verification
 
-This is a full-detail visual reconstruction. The [mesh report](geometry.json) lists 519,687 triangles, 41 meshes and 144 primitives. Five glTF texture entries use three embedded PNG images. Preserve alpha blending on the canopy and alpha masking on the markings. Benchmark the single level of detail in the target simulator, especially for formation flight.
+This is a full-detail visual reconstruction. The [mesh report](geometry.json) lists 519,687 triangles, 43 meshes and 148 primitives. Five glTF texture entries use three embedded PNG images. Preserve alpha blending on the canopy and alpha masking on the markings. Benchmark the exterior mesh in the target simulator, especially for formation flight.
 
-The aircraft uses RAE 2822 wing sections. The airframe shape, internal linkages, speed brake openings, retraction timing, instrument layout and small insignia are approximations. The cockpit has static gauges. The host simulator supplies avionics, input bindings, flight dynamics, speed brake drag and pitching moment, and any collision model.
+The aircraft uses RAE 2822 wing sections. The airframe shape, internal linkages, speed brake openings, retraction timing, instrument layout and small insignia are approximations. The optional [instrument assembly](Cockpit/README.md) replaces the active static panel with 87 moving nodes. The host simulator supplies avionics, input bindings, flight dynamics, speed brake drag and pitching moment, and any collision model.
 
 - Blender reopened the master with automatic script execution disabled. Checks at 91 gear and 91 brake positions found about 26 mm minimum lateral clearance from the main gear and doors. At full travel the plate clears the nominal ground plane by about 0.36 m.
 - The tailplane cleared the fin, rudder and fuselage at 35 trim positions with three elevator settings each. The GLB was checked at 851 trim inputs.
@@ -121,4 +131,4 @@ The aircraft uses RAE 2822 wing sections. The airframe shape, internal linkages,
 - The [Torrejón photograph of Águila 1](https://commons.wikimedia.org/wiki/File%3ACASA_C-101EB_Aviojet_%28E.25-23_-_79-23_-_%C3%81guila_1%29_de_la_Patrulla_%C3%81guila_%2815538676055%29.jpg) informed the serial, code and anniversary markings.
 - The [official formation view](https://ejercitodelaireydelespacio.defensa.gob.es/EA/Patrulla_Aguila/img/pa05.jpg), [overhead image from Murcia Plaza](https://murciaplaza.com/mar-menor3/la-patrulla-aguila-se-despedira-del-mitico-culopollo-en-el-festival-aire-25-de-san-javier/fotografia/7/), [upper and lower comparison](https://www.europeanairshows.co.uk/aviation-anniversaries/june/casa-c-101-aviojet-first-flight) and [official underside photo](https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es/.galleries/images/patrullas/1704963197178.jpg) informed the paint fields and intake shape.
 
-The aircraft textures and geometry were authored for this model. The Blender scene uses the bundled CC0 Studio environment by Greg Zaal of Poly Haven. The GLB contains only aircraft content. The offline viewer includes the three.js MIT license.
+The aircraft textures and geometry were authored for this model. The Blender scene uses the bundled CC0 Studio environment by Greg Zaal of Poly Haven. The GLB contains only aircraft content. Both offline viewers include the three.js MIT license.

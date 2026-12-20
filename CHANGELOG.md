@@ -4,6 +4,9 @@
 
 ### Added
 
+- Optional C-101EB instrument assembly with 40 simulator inputs, moving primary and standby horizons, navigation cards, engine and flight gauges, digit drums, controls and telltales.
+- Pilot and instructor camera mounts, static exterior panels, Blender flight-data properties, an offline cockpit bench and a Three.js adapter with seat switching.
+
 - Independent `TailplaneTrim` animation with a shared stabilizer pivot, moving elevator hinges, fixed root fairings and trim scales.
 - Tailplane, fairing and scale views with a trim sweep in the offline aircraft viewer.
 - CASA C-101EB Patrulla Águila 1 Blender and glTF models, simulator integration notes, textures, render studies and verification reports.

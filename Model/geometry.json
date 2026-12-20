@@ -1,12 +1,12 @@
 {
-  "nodes": 44,
-  "meshes": 41,
+  "nodes": 46,
+  "meshes": 43,
   "materials": 47,
   "textures": 5,
   "images": 3,
   "triangles": 519687,
-  "primitives": 144,
-  "bytes": 16053608,
+  "primitives": 148,
+  "bytes": 16056844,
   "clips": {
     "LandingGear": 11,
     "Flaps": 2,
