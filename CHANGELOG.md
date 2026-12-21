@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Narrowed and straightened the fixed red canopy arches. Both moving frames now have deeper sections, rounded corners and glazing seals. The interior bows and perforated tubes follow the revised profiles. The existing canopy controls and clip names are unchanged.
+
 - Baked the crests, roundels, serials, rudder number, eagle and cross into opaque aircraft paint. Restored the port stabilizer mapping and inset the cockpit flag in the starboard liner.
 - Recessed both instrument backing plates and separated the labels, indicators and controls to reduce depth flicker. Upgrade the aircraft and instrument GLBs together.
 

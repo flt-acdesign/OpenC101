@@ -4,9 +4,9 @@
   "materials": 46,
   "textures": 5,
   "images": 3,
-  "triangles": 518144,
+  "triangles": 547280,
   "primitives": 152,
-  "bytes": 16995328,
+  "bytes": 17560876,
   "clips": {
     "LandingGear": 11,
     "Flaps": 2,
@@ -31,7 +31,7 @@
   },
   "bounds_blender_metres": [
     [
-      -6.449999809265137,
+      -6.450000286102295,
       5.800000190734863
     ],
     [

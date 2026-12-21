@@ -2,7 +2,7 @@
   "uri": "C101_Instruments.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-21T09:24:56.887Z",
+  "validatedAt": "2026-12-21T09:53:56.528Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -19,7 +19,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 9380784
+        "byteLength": 9456288
       },
       {
         "pointer": "/images/0",
@@ -42,8 +42,8 @@
     "hasTextures": true,
     "hasDefaultScene": true,
     "drawCallCount": 195,
-    "totalVertexCount": 222295,
-    "totalTriangleCount": 218042,
+    "totalVertexCount": 224457,
+    "totalTriangleCount": 221978,
     "maxUVs": 1,
     "maxInfluences": 0,
     "maxAttributes": 3

@@ -40,7 +40,7 @@ The [independent canopy animations](../README.md#opening-the-canopies) belong to
 
 The [forward view at 0:01](https://www.youtube.com/watch?v=YkQ7x_-nwRg&t=1s) shows the vent tube curving onto the sill. The [side view at 0:12](https://www.youtube.com/watch?v=YkQ7x_-nwRg&t=12s) and [sill fittings in the other clip](https://www.youtube.com/watch?v=RXHHEYUmUY4&t=1s) informed the mounts and seals. The interior follows the existing glazing, preserving the exterior livery.
 
-In Blender, expand **11 | Interior canopy** for the three inner bows, two hollow tubes, rails and clamps. Camera 34 shows the pilot view, 35 shows the instructor view, and 36–39 show the mounting details. Use seat 2 for cameras 35 and 38. The pilot tube has 152 openings and the instructor tube has 166. Each opening passes through the wall into the hollow core. The 21.2 mm outside diameter, approximately 17.6 mm pitch and hardware positions are visual estimates. The rear installation follows the front layout.
+In Blender, expand **11 | Interior canopy** for the three inner bows, two hollow tubes, rails and clamps. Camera 34 shows the pilot view, 35 shows the instructor view, and 36–39 show the mounting details. Use seat 2 for cameras 35 and 38. The pilot tube has 158 openings and the instructor tube has 178. Each opening passes through the wall into the hollow core. The 21.2 mm outside diameter, approximately 17.6 mm pitch and hardware positions are visual estimates. The rear installation follows the front layout.
 
 ## Camera switching
 
@@ -56,7 +56,7 @@ The offsets use native glTF axes. The nose points along −X, up is +Y and starb
 
 **External camera options**
 
-- **Exterior only or AI traffic** — Load just the base aircraft and leave both proxies visible. This skips the optional 218,042 triangles, 195 primitives, 4096 × 4096 [atlas](C101_Instrument_Faces.png) and cockpit animation buffers. The airframe keeps its full exterior geometry.
+- **Exterior only or AI traffic** — Load just the base aircraft and leave both proxies visible. This skips the optional 221,978 triangles, 195 primitives, 4096 × 4096 [atlas](C101_Instrument_Faces.png) and cockpit animation buffers. The airframe keeps its full exterior geometry.
 - **Frequent camera changes** — Cache the kit after first use. Call `setView('exterior')` to remove its scene from the aircraft and restore both proxies. The adapter skips mixer updates outside. Detaching keeps the resources available for re-entry.
 - **Engine with fixed scene hierarchies** — Hide the entire kit root and all descendants from exterior passes, including **CanopyStructure**, and suspend its animation evaluation. Restore both proxies. If memory is tight, release unshared buffers, materials and textures after unloading the kit.
 

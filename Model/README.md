@@ -2,13 +2,13 @@
 
 **E.25-23 · 79-23 · 2014 Torrejón scheme**
 
-Visual model for flight simulation · Revision 15 · Blender 5.3.1
+Visual model for flight simulation · Revision 16 · Blender 5.3.1
 
 [Blender master](CASA_C101EB_Aguila_1.blend) · [Animated GLB](CASA_C101EB_Aguila_1.glb) · [Offline viewer](Inspect_Aircraft.html) · [Simulator integration](#simulator-integration)
 
 [![Open canopies](Previews/Boarding.png)](#opening-the-canopies)
 
-[Canopy clips](#opening-the-canopies) · [Pilot canopy only](Previews/Pilot_canopy.png) · [Livery and depth settings](#markings-and-depth-precision)
+[Canopy clips](#opening-the-canopies) · [Pilot canopy only](Previews/Pilot_canopy.png) · [Both closed](Previews/Canopies_closed.png) · [Livery and depth settings](#markings-and-depth-precision)
 
 [![Pilot station and perforated metal canopy frame](Previews/Canopy.png)](Cockpit/README.md#canopy-interior)
 
@@ -77,7 +77,7 @@ Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **nine indepen
 
 ### Opening the canopies
 
-The two clips live in the **aircraft GLB**. Each rotates one complete hood about its own sloping starboard sill. The glass, gasket, narrow frame and handles move together. The windscreen, central arch, fixed rear bow and optional `CanopyStructure` stay on the airframe. The 66° opening angle and hinge locations are estimates from photographs.
+The two clips live in the **aircraft GLB**. Each rotates one complete hood about its own sloping starboard sill. The glass, gasket, formed frame and handles move together. The windscreen, central arch, fixed rear bow and optional `CanopyStructure` stay on the airframe. The 66° opening angle, hinge locations and section sizes are estimates from photographs. Each fixed bow has two parallel edges inclined to match its adjoining canopy frame. The red bands on the windscreen and center bow measure about 53 mm and 63 mm across, measured normal to their edges. Each moving hoop is about 49 mm wide and 30 mm deep.
 
 | Seat | Blender property on `C101_Controls` | Aircraft clip | Target node |
 | --- | --- | --- | --- |
@@ -167,14 +167,14 @@ For a starting forward cockpit view in native glTF coordinates, place the eye ne
 
 ## Scope and verification
 
-This is a full-detail visual reconstruction. The [mesh report](geometry.json) lists 518,144 triangles, 36 meshes and 152 primitives. Five glTF texture entries use three embedded PNG images. Preserve alpha blending on the canopy and opaque shading on the markings. Benchmark the exterior mesh in the target simulator, especially for formation flight.
+This is a full-detail visual reconstruction. The [mesh report](geometry.json) lists 547,280 triangles, 36 meshes and 152 primitives. Five glTF texture entries use three embedded PNG images. Preserve alpha blending on the canopy and opaque shading on the markings. Benchmark the exterior mesh in the target simulator, especially for formation flight.
 
 The aircraft uses RAE 2822 wing sections. The airframe shape, internal linkages, speed brake openings, retraction timing, instrument layout and small insignia are approximations. The optional [instrument assembly](Cockpit/README.md) replaces the active static panel with 87 moving nodes. The host simulator supplies avionics, input bindings, flight dynamics, speed brake drag and pitching moment, and any collision model.
 
 - Blender reopened the master with automatic script execution disabled. Checks at 91 gear and 91 brake positions found about 26 mm minimum lateral clearance from the main gear and doors. At full travel the plate clears the nominal ground plane by about 0.36 m.
 - The tailplane cleared the fin, rudder and fuselage at 35 trim positions with three elevator settings each. The GLB was checked at 851 trim inputs.
 - Across 181 positions for each of 24 joints, the largest difference between the exported rotations and the Blender rig was under 0.017°. The speed brake linkage was checked at 1,001 inputs.
-- The hoods cleared each other at 4,489 combinations of opening angles. Each was checked at 1° intervals against the fixed bows, windscreen and seats.
+- The hoods cleared each other at 4,489 combinations of opening angles. Each was checked at 1° intervals against the fixed bows, windscreen, vent tubes and seats. The exported arch edges were checked for planarity to within 0.01 mm.
 - The [Khronos glTF validator](validation.json) reported zero issues. The offline viewer was tested in Chrome with the same GLB. No specific flight simulator was tested.
 
 ## Reference material

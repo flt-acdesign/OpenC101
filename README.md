@@ -22,7 +22,7 @@ Download and extract the wing package before opening **Inspect_Wing.html** in a 
 
 [![Both canopies raised](Model/Previews/Boarding.png)](Model/README.md#opening-the-canopies)
 
-[Canopy controls](Model/README.md#opening-the-canopies) · [Pilot canopy only](Model/Previews/Pilot_canopy.png) · [Livery and depth settings](Model/README.md#markings-and-depth-precision)
+[Canopy controls](Model/README.md#opening-the-canopies) · [Pilot canopy only](Model/Previews/Pilot_canopy.png) · [Both closed](Model/Previews/Canopies_closed.png) · [Livery and depth settings](Model/README.md#markings-and-depth-precision)
 
 The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens with both canopies raised. Use **C101_Controls → canopy_front** and **canopy_rear** from 0 to 1. Select **FlightData** and adjust **BankDeg** or **PitchDeg** under Custom Properties to move the attitude indicators. The [instrument assembly](Model/Cockpit/C101_Instruments.glb) is a separate load for the active cockpit camera. The inner frames and their sill rails stay fixed when switching seats. Exterior views keep the two static panels.
 
