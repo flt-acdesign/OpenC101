@@ -11,6 +11,8 @@
 
 ### Added
 
+- A Three.js canopy adapter and simulator instructions for independent or paired positions, switch-driven travel, seat changes and Blender playback.
+
 - Independent `CanopyFront` and `CanopyRear` aircraft clips, moving frames and starboard hinges. Blender camera 40 shows boarding. The offline aircraft viewer adds individual sliders, a paired opening cycle and a markings view.
 
 - Formed canopy bows, perforated metal tubes, clamped fittings and sill rails for both seats. The cockpit viewer includes Canopy and Frame views. Seat switching now moves only InstrumentPanel, keeping CanopyStructure fixed.

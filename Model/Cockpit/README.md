@@ -36,7 +36,7 @@ Install the matching aircraft and instrument GLBs together. The main panel now s
 
 ## Canopy interior
 
-The [independent canopy animations](../README.md#opening-the-canopies) belong to the aircraft GLB. Keep sampling them when the detailed kit is hidden. In Blender, set `canopy_front` and `canopy_rear` to 0 for closed-canopy views.
+The [independent canopy animations](../README.md#opening-the-canopies) belong to the aircraft GLB. Keep sampling them when the detailed kit is hidden. Bind the [canopy helper](../Canopies.mjs) to the aircraft mixer once, outside the camera-change handler. See the [Three.js canopy example](../README.md#threejs-canopy-example) for separate positions or switch commands. In Blender, set `canopy_front` and `canopy_rear` to 0 for closed-canopy views.
 
 The [forward view at 0:01](https://www.youtube.com/watch?v=YkQ7x_-nwRg&t=1s) shows the vent tube curving onto the sill. The [side view at 0:12](https://www.youtube.com/watch?v=YkQ7x_-nwRg&t=12s) and [sill fittings in the other clip](https://www.youtube.com/watch?v=RXHHEYUmUY4&t=1s) informed the mounts and seals. The interior follows the existing glazing, preserving the exterior livery.
 

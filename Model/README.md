@@ -77,35 +77,70 @@ Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **nine indepen
 
 ### Opening the canopies
 
-The two clips live in the **aircraft GLB**. Each rotates one complete hood about its own sloping starboard sill. The glass, gasket, formed frame and handles move together. The windscreen, central arch, fixed rear bow and optional `CanopyStructure` stay on the airframe. The 66° opening angle, hinge locations and section sizes are estimates from photographs. Each fixed bow has two parallel edges inclined to match its adjoining canopy frame. The red bands on the windscreen and center bow measure about 53 mm and 63 mm across, measured normal to their edges. Each moving hoop is about 49 mm wide and 30 mm deep.
+**Load the [aircraft GLB](CASA_C101EB_Aguila_1.glb) once.** It contains the moving canopies in every camera view. Use the same revision of the [instrument GLB](Cockpit/C101_Instruments.glb) if you also render the detailed cockpit. The downloaded GLB starts closed. The Blender file opens with both canopies raised for inspection.
 
-| Seat | Blender property on `C101_Controls` | Aircraft clip | Target node |
+| Seat | Blender property on `C101_Controls` | Aircraft clip | Target node under `Airframe` |
 | --- | --- | --- | --- |
-| Pilot | `canopy_front` | `CanopyFront` | `Canopy.front` |
-| Instructor | `canopy_rear` | `CanopyRear` | `Canopy.aft` |
+| Front, pilot | `canopy_front` | `CanopyFront` | `Canopy.front` |
+| Rear, instructor | `canopy_rear` | `CanopyRear` | `Canopy.aft` |
 
-For each seat, seek to the measured opening fraction in seconds. A reading of 35% gives 0.35 s. If the simulator supplies a single position, feed it to both clips. For a toggle, interpolate each position toward 0 or 1 at the host's chosen rate. Disable looping and hold the final pose. Keep evaluating these clips when the optional cockpit is unloaded.
+#### Drive the motion
+
+1. Bind each clip once by its case-sensitive name. Disable autoplay, looping and crossfades. Give each clip full weight on its own target. Preserve the pivot translation and local rotation channel. Each clip has 21 quaternion keys with glTF `LINEAR` interpolation.
+2. Feed the **actual opening position** when available. Convert a percent reading to `clamp(percent / 100, 0, 1)`. If your host reports degrees of opening, use `clamp(degrees / 66, 0, 1)`. For one shared canopy input, give both clips the same value.
+3. Seek each clip independently to that fraction of its 1 s duration. For example, 35% gives 0.35 s and 23.1° of opening. Hold the endpoint until the reading changes. To close, decrease the same value. The simulator controls the elapsed travel time.
+4. For an **open/close switch** with no measured position, store a fraction per seat. Each simulation step, add or subtract `dt / travelSeconds` and clamp to [0, 1]. Reverse from the current fraction if the pilot changes the command mid-travel. Set the initial fractions from the aircraft's spawn state.
+5. Keep updating the aircraft during seat changes and external views. The [cockpit adapter](Cockpit/FlightData.mjs) can suspend the 40 instrument inputs independently. Only `InstrumentPanel` receives the seat offset. The fixed bows, windscreen and `CanopyStructure` stay in aircraft coordinates.
+
+#### Three.js canopy example
+
+The ZIP includes [Canopies.mjs](Canopies.mjs). Serve the extracted folder over HTTP and resolve `three` and `three/addons/` as in the [cockpit example](Cockpit/README.md#threejs-example). If you already loaded the aircraft, reuse that object and its exterior mixer. Each aircraft instance needs its own binding.
 
 ```js
-// Three.js with an existing aircraft AnimationMixer and loaded aircraft GLB
-const hoods = ['CanopyFront', 'CanopyRear'].map(name => {
-  const clip = THREE.AnimationClip.findByName(aircraft.animations, name);
-  const action = mixer.clipAction(clip).setLoop(THREE.LoopOnce, 1);
-  action.clampWhenFinished = true;
-  action.play();
-  action.paused = true;
-  return action;
-});
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { bindCanopies } from './Canopies.mjs';
 
-function setCanopies(frontFraction, rearFraction = frontFraction) {
-  hoods[0].time = THREE.MathUtils.clamp(frontFraction, 0, 1);
-  hoods[1].time = THREE.MathUtils.clamp(rearFraction, 0, 1);
-  // Evaluate the aircraft mixer once after setting all nine control times.
+const aircraft = await new GLTFLoader().loadAsync('./CASA_C101EB_Aguila_1.glb');
+scene.add(aircraft.scene); // Your existing THREE.Scene
+const mixer = new THREE.AnimationMixer(aircraft.scene);
+const hoods = bindCanopies(THREE, aircraft, mixer);
+
+// Call this from the simulator's position feed. One argument drives both.
+function onCanopyPercent(front, rear = front) {
+  hoods.set(front / 100, rear / 100);
+  mixer.update(0);
+}
+
+onCanopyPercent(100, 0); // Pilot open, instructor closed
+```
+
+For switches, initialize the positions once with `hoods.set(0, 0)` for a closed start. Use the following callback in place of the position feed. Pass booleans and elapsed simulation seconds every frame. The two-second travel time is an example.
+
+```js
+function onCanopySwitches(frontOpen, rearOpen, dt) {
+  hoods.moveToward(frontOpen, rearOpen, dt, 2);
   mixer.update(0);
 }
 ```
 
-Check `setCanopies(1, 0)` against the [pilot-only view](Previews/Pilot_canopy.png), then try `(0, 1)`, `(1, 1)` and `(0, 0)`. The port edge should rise. Changing seats should leave both openings unchanged.
+When driving other surfaces, set all nine action times first and call `mixer.update(0)` once before drawing. Calling `mixer.setTime()` for a single canopy would affect the other actions. The helper accepts finite normalized positions, clamps them to [0, 1] and leaves mixer evaluation to the caller.
+
+#### Check the installation
+
+In **Inspect_Aircraft.html**, select **Canopies** and try the two sliders. **Open both** runs a staggered opening cycle. **Close both** reverses it. In Blender, use camera 40 and **preview = 0** for manual control. To key your own motion, hover over each custom property and press **I** at the start and end frames. For the supplied demonstration, set **preview = 1** and play from frame 600 at 30 fps. The pilot opens over 600–645 and closes over 668–710. The instructor opens over 610–655 and closes over 678–720. Return **preview** to 0 to use the sliders again.
+
+| Front / rear position | Expected result |
+| --- | --- |
+| 0 / 0 | [Both seated](Previews/Canopies_closed.png). No opening at either sill. |
+| 1 / 0 | [Pilot open](Previews/Pilot_canopy.png). Rear canopy remains seated. |
+| 0 / 1 | Only the instructor canopy opens. |
+| 0.5 / 0.5 | Both are at 33°. Pause here and switch seats to check for a position reset. |
+| 1 / 1 | [Both raised](Previews/Boarding.png). Each port edge rises around its starboard hinge. |
+
+If a hood spins around its center, preserve its original local pivot and disable mesh merging for the animated nodes. If a clip snaps shut at full opening, disable looping and hold the final key. If the glass disappears, check that the importer kept the acrylic's alpha blending and the opaque frame primitives together. If the clips are missing, check the aircraft GLB version and clear stale asset caches.
+
+The 66° travel, hinge locations and section sizes are visual estimates from photographs. The glass, gasket, frame and handles move together. Each fixed bow has two parallel edges inclined to match its adjoining canopy frame. The red bands on the windscreen and center bow measure about 53 mm and 63 mm across, measured normal to their edges. Each moving hoop is about 49 mm wide and 30 mm deep.
 
 ### Markings and depth precision
 

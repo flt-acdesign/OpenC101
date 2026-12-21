@@ -15,6 +15,7 @@ Download and extract the wing package before opening **Inspect_Wing.html** in a 
 
 ## Flight simulator setup
 
+- **Opening the canopies** — Bind `CanopyFront` and `CanopyRear` in the aircraft GLB. Use 0 for closed and 1 for fully open. The [canopy guide](Model/README.md#opening-the-canopies) covers position feeds, switches, Blender keyframes and testing. A [Three.js helper](Model/Canopies.mjs) is included in the ZIP.
 - **External cameras and traffic** can use just the [aircraft GLB](Model/CASA_C101EB_Aguila_1.glb). Leave both simple panels visible and skip the detailed cockpit. The [camera switching table](Model/Cockpit/README.md#camera-switching) covers pilot, instructor and exterior views.
 - **Cockpit cameras** add the [interior GLB](Model/Cockpit/C101_Instruments.glb) on demand. Follow the [simulator quick start](Model/Cockpit/README.md#simulator-quick-start) to connect the [40 instrument inputs](Model/Cockpit/README.md#input-reference). The [Three.js example](Model/Cockpit/README.md#threejs-example) includes a complete test packet and camera callbacks.
 
