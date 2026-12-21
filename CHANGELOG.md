@@ -2,7 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Baked the crests, roundels, serials, rudder number, eagle and cross into opaque aircraft paint. Restored the port stabilizer mapping and inset the cockpit flag in the starboard liner.
+- Recessed both instrument backing plates and separated the labels, indicators and controls to reduce depth flicker. Upgrade the aircraft and instrument GLBs together.
+
 ### Added
+
+- Independent `CanopyFront` and `CanopyRear` aircraft clips, moving frames and starboard hinges. Blender camera 40 shows boarding. The offline aircraft viewer adds individual sliders, a paired opening cycle and a markings view.
 
 - Formed canopy bows, perforated metal tubes, clamped fittings and sill rails for both seats. The cockpit viewer includes Canopy and Frame views. Seat switching now moves only InstrumentPanel, keeping CanopyStructure fixed.
 

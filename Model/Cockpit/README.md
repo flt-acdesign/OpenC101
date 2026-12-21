@@ -10,7 +10,7 @@
 
 ## Simulator quick start
 
-1. **Load the [aircraft GLB](../CASA_C101EB_Aguila_1.glb) once.** For chase cameras, flybys and traffic, this is the only file you need. Both seats have simple static panels. Continue driving the [seven aircraft animations](../README.md#simulator-integration) in every view.
+1. **Load the [aircraft GLB](../CASA_C101EB_Aguila_1.glb) once.** For chase cameras, flybys and traffic, this is the only file you need. Both seats have simple static panels. Continue driving the [nine aircraft animations](../README.md#simulator-integration) in every view.
 2. **Load [C101_Instruments.glb](C101_Instruments.glb) on the first interior view.** Attach it to the aircraft's scene root in aircraft coordinates. Use [camera switching](#camera-switching) to hide the static panel at the occupied seat. Keep the canopy fixed.
 3. **Connect your telemetry callback.** Translate the simulator's fields to the names and units in the [40-input table](#input-reference). Supply a complete state before the first cockpit frame. Follow [clip sampling](#connect-a-simulator) for any glTF engine or use the [Three.js example](#threejs-example).
 4. **On returning outside**, restore both static panels, detach the detailed assembly and skip cockpit animation work. Keep the latest telemetry so the instruments show current values when you re-enter.
@@ -21,11 +21,22 @@ The host simulator supplies flight data and camera events. The offline viewer us
 
 Extract the aircraft package, then open **Cockpit/Inspect_Cockpit.html** in a WebGL 2 browser. Choose **Canopy** to look forward or **Frame** to check the metal tube and its fasteners. Choose **Fly demo** for a synthetic rolling climb and descent. Choose **Level**, then **Attitude**, and try a +30° bank and +10° pitch. The horizon should rise to the right and move below the fixed aircraft symbol. **Approach** lowers the gear, lights the three green lamps and selects 30° of flap. Drag to orbit, scroll to zoom, or use **Fit view** to reset the camera.
 
-The bench shows just the optional canopy interior and instrument assembly. **Exterior** detaches it, reports the remaining draw calls and suspends the data feed. Use **Open exterior viewer** for the separate aircraft and its seven control clips. The demo supplies synthetic values and stays offline.
+The bench shows just the optional canopy interior and instrument assembly. **Exterior** detaches it, reports the remaining draw calls and suspends the data feed. Use **Open exterior viewer** for the separate aircraft and its nine control clips. The demo supplies synthetic values and stays offline.
 
 In [Blender](../CASA_C101EB_Aguila_1.blend), select **FlightData** and expand **Object Properties → Custom Properties**. Change or keyframe any input below. The drivers work with automatic Python execution disabled. Set **C101_Controls → cockpit_seat** to 1 for the pilot, 2 for the [instructor](../Previews/Instructor.png), or 0 for the exterior. Cameras 31, 32 and 33 show the pilot, instructor and primary instruments. Select the corresponding camera separately. The exterior demonstration and flight data can be controlled independently.
 
+## Depth and visibility
+
+Install the matching aircraft and instrument GLBs together. The main panel now sits in front of recessed backing plates at both stations. The artwork, digit drums, lamps and switches have separate depths. The Spanish flag on the pilot's right is part of the aircraft sidewall.
+
+- Hide the active seat's proxy and its children **before the first frame** with the detailed kit visible. Switch proxy visibility and the panel offset in the same frame. The adapter does this in `setView`.
+- Leave depth testing and writing enabled on opaque panel parts. Keep the original material assignments and the separate geometry of the moving indicators. Use mipmaps on the dial atlas and anisotropic filtering for oblique views.
+- For a dedicated cockpit pass, try a 0.02 m near plane and 30 m far plane as in the offline bench. If terrain shares that camera, keep the far plane appropriate for the world. Check the nearest controls before increasing the near distance.
+- Test both seats while moving the camera slowly. Watch the painted plate, warning lamps and digit windows. If the panel flickers only with terrain enabled, check the host's depth precision. If two sets of needles appear, check the proxy visibility first.
+
 ## Canopy interior
+
+The [independent canopy animations](../README.md#opening-the-canopies) belong to the aircraft GLB. Keep sampling them when the detailed kit is hidden. In Blender, set `canopy_front` and `canopy_rear` to 0 for closed-canopy views.
 
 The [forward view at 0:01](https://www.youtube.com/watch?v=YkQ7x_-nwRg&t=1s) shows the vent tube curving onto the sill. The [side view at 0:12](https://www.youtube.com/watch?v=YkQ7x_-nwRg&t=12s) and [sill fittings in the other clip](https://www.youtube.com/watch?v=RXHHEYUmUY4&t=1s) informed the mounts and seals. The interior follows the existing glazing, preserving the exterior livery.
 
@@ -41,7 +52,7 @@ Keep the kit root and **CanopyStructure** fixed in aircraft coordinates. Apply t
 | `front` | Attach | (0, 0, 0) | Hidden | Visible | Update |
 | `rear` | Attach | (+1.390, +0.240, 0) | Visible | Hidden | Update |
 
-The offsets use native glTF axes. The nose points along −X, up is +Y and starboard is −Z. For the pilot canopy view, use (−2.999, 0.447, 0) looking toward (−3.688, 0.329, 0) with a 97° horizontal field of view. For a panel inspection, place the pilot camera at (−3.027, 0.407, 0) looking toward (−3.688, 0.112, 0). For the instructor, use (−1.685, 0.631, 0) looking toward (−2.298, 0.358, 0). Try a 45° vertical field of view and 0.005 m near plane. Raise the aim to see the runway.
+The offsets use native glTF axes. The nose points along −X, up is +Y and starboard is −Z. For the pilot canopy view, use (−2.999, 0.447, 0) looking toward (−3.688, 0.329, 0) with a 97° horizontal field of view. For a panel inspection, place the pilot camera at (−3.027, 0.407, 0) looking toward (−3.688, 0.112, 0). For the instructor, use (−1.685, 0.631, 0) looking toward (−2.298, 0.358, 0). Try a 45° vertical field of view and a 0.02 m near plane. Raise the aim to see the runway.
 
 **External camera options**
 
@@ -150,7 +161,7 @@ Use `cameraChanged('exterior')` for routine switches. Reserve `live.detach()` fo
 | Switch to `exterior` and send `{ AltitudeFt: 10000, Gear: 1 }` | Both proxies return. The detailed cockpit contributes zero draws. The exterior aircraft continues to render. |
 | Re-enter `front` | The altitude immediately reads 10000 and three green gear lights appear. |
 
-If two dials overlap, check the active proxy's visibility. A moving canopy means the seat offset was applied to the whole kit. Repeating needle sweeps usually mean autoplay is still enabled.
+If two dials overlap, check the active proxy's visibility. If the fixed inner bows shift when you change seats, apply the seat offset only to the panel. Repeating needle sweeps usually mean autoplay is still enabled.
 
 ## Input reference
 

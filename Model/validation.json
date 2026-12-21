@@ -2,7 +2,7 @@
   "uri": "CASA_C101EB_Aguila_1.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-20T21:27:22.530Z",
+  "validatedAt": "2026-12-21T09:24:56.460Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -24,7 +24,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 15940032
+        "byteLength": 16876808
       },
       {
         "pointer": "/images/0",
@@ -57,24 +57,24 @@
         "mimeType": "image/png",
         "storage": "buffer-view",
         "image": {
-          "width": 2048,
-          "height": 1024,
-          "format": "rgba",
+          "width": 4096,
+          "height": 4096,
+          "format": "rgb",
           "primaries": "srgb",
           "transfer": "srgb",
           "bits": 8
         }
       }
     ],
-    "animationCount": 7,
-    "materialCount": 47,
+    "animationCount": 9,
+    "materialCount": 46,
     "hasMorphTargets": false,
     "hasSkins": false,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 148,
-    "totalVertexCount": 352089,
-    "totalTriangleCount": 519687,
+    "drawCallCount": 152,
+    "totalVertexCount": 344712,
+    "totalTriangleCount": 518144,
     "maxUVs": 1,
     "maxInfluences": 0,
     "maxAttributes": 3

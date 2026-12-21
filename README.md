@@ -8,7 +8,7 @@ AI-generated models and engineering studies of the **CASA C-101 Aviojet**. The f
 
 | Package | Contents |
 | --- | --- |
-| [Aircraft ZIP](Downloads/CASA_C101EB_Aguila_1.zip?raw=1) | Blender 5.3.1 master, exterior GLB with seven animations, cockpit GLB with 40 flight inputs, offline viewers, textures, renders and simulator guide |
+| [Aircraft ZIP](Downloads/CASA_C101EB_Aguila_1.zip?raw=1) | Blender 5.3.1 master, exterior GLB with nine animations, cockpit GLB with 40 flight inputs, offline viewers, textures, renders and simulator guide |
 | [Wing ZIP](Downloads/C101_RAE2822_Wing.zip?raw=1) | JFEM-Boxer project, Nastran deck, full-span SolidCraft models, STEP, offline inspector, views and verification |
 
 Download and extract the wing package before opening **Inspect_Wing.html** in a WebGL 2 browser. The inspector works offline. You can isolate layers, cut a section, mirror the half-wing and look up element IDs. [SHA-256 checksums](SHA256SUMS) cover both packages and their source files.
@@ -20,7 +20,11 @@ Download and extract the wing package before opening **Inspect_Wing.html** in a 
 
 ## Aircraft
 
-The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens at the pilot station beneath the perforated metal canopy tube. Select **FlightData** and adjust **BankDeg** or **PitchDeg** under Custom Properties to move the attitude indicators. The [instrument assembly](Model/Cockpit/C101_Instruments.glb) is a separate load for the active cockpit camera. The inner frames and their sill rails stay fixed when switching seats. Exterior views keep the two static panels.
+[![Both canopies raised](Model/Previews/Boarding.png)](Model/README.md#opening-the-canopies)
+
+[Canopy controls](Model/README.md#opening-the-canopies) · [Pilot canopy only](Model/Previews/Pilot_canopy.png) · [Livery and depth settings](Model/README.md#markings-and-depth-precision)
+
+The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens with both canopies raised. Use **C101_Controls → canopy_front** and **canopy_rear** from 0 to 1. Select **FlightData** and adjust **BankDeg** or **PitchDeg** under Custom Properties to move the attitude indicators. The [instrument assembly](Model/Cockpit/C101_Instruments.glb) is a separate load for the active cockpit camera. The inner frames and their sill rails stay fixed when switching seats. Exterior views keep the two static panels.
 
 [![Pilot station and canopy](Model/Previews/Canopy.png)](Model/Cockpit/README.md)
 
@@ -28,9 +32,9 @@ The [Blender scene](Model/CASA_C101EB_Aguila_1.blend) opens at the pilot station
 
 Open **Cockpit/Inspect_Cockpit.html** from the extracted aircraft ZIP and choose **Fly demo**. The [cockpit guide](Model/Cockpit/README.md) covers the 40 inputs, seat switching, [machine-readable mapping](Model/Cockpit/FlightData.json) and [Three.js adapter](Model/Cockpit/FlightData.mjs).
 
-The [simulator GLB](Model/CASA_C101EB_Aguila_1.glb) has seven independent clips for tailplane trim, elevator, ailerons, rudder, flaps, landing gear and the ventral speed brake. The [integration guide](Model/README.md#simulator-integration) gives the input ranges, time mappings and hinge hierarchy.
+The [simulator GLB](Model/CASA_C101EB_Aguila_1.glb) has nine independent clips for the front and rear canopies, tailplane trim, elevator, ailerons, rudder, flaps, landing gear and the ventral speed brake. The [integration guide](Model/README.md#simulator-integration) gives the input ranges, time mappings and hinge hierarchy.
 
-Extract the aircraft ZIP and open **Inspect_Aircraft.html** in a WebGL 2 browser. Choose **Sweep trim** to inspect the [tailplane](Model/README.md#tailplane-trim) or **Cycle brake** to see the [speed brake](Model/README.md#ventral-speed-brake). All seven controls work offline.
+Extract the aircraft ZIP and open **Inspect_Aircraft.html** in a WebGL 2 browser. Choose **Open both** or adjust either canopy slider. Choose **Sweep trim** to inspect the [tailplane](Model/README.md#tailplane-trim) or **Cycle brake** to see the [speed brake](Model/README.md#ventral-speed-brake). All nine controls work offline.
 
 | Tailplane trim | Speed brake extended |
 | --- | --- |

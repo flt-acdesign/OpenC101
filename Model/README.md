@@ -2,9 +2,13 @@
 
 **E.25-23 · 79-23 · 2014 Torrejón scheme**
 
-Visual model for flight simulation · Revision 14 · Blender 5.3.1
+Visual model for flight simulation · Revision 15 · Blender 5.3.1
 
 [Blender master](CASA_C101EB_Aguila_1.blend) · [Animated GLB](CASA_C101EB_Aguila_1.glb) · [Offline viewer](Inspect_Aircraft.html) · [Simulator integration](#simulator-integration)
+
+[![Open canopies](Previews/Boarding.png)](#opening-the-canopies)
+
+[Canopy clips](#opening-the-canopies) · [Pilot canopy only](Previews/Pilot_canopy.png) · [Livery and depth settings](#markings-and-depth-precision)
 
 [![Pilot station and perforated metal canopy frame](Previews/Canopy.png)](Cockpit/README.md#canopy-interior)
 
@@ -26,17 +30,20 @@ The [cockpit guide](Cockpit/README.md) includes seat offsets, clip sampling, an 
 
 Extract the aircraft ZIP and open **Inspect_Aircraft.html** locally in a WebGL 2 browser. It embeds the supplied GLB and works offline.
 
+- Choose **Canopies** and press **Open both**. Use **Front canopy** and **Rear canopy** to operate them separately. **Markings** frames the rudder and left stabilizer.
 - Choose **Sweep trim** to watch the leading edge move past the scale on the fin. Choose **Fairing** or **Scale** for a close-up. Move **Pitch** during the sweep to check the elevators.
-- **Cycle brake** shows the ventral plate. Choose **Actuator** to watch the piston. **Reset** returns all seven controls to the parked pose.
+- **Cycle brake** shows the ventral plate. Choose **Actuator** to watch the piston. **Reset** returns all nine controls to the parked pose.
 - Choose **Aircraft** for the full model. Drag to orbit and scroll to zoom.
 
 ## In Blender
 
 Open [the editable scene](CASA_C101EB_Aguila_1.blend) in Material Preview or Rendered view. The scene includes the packed textures and studio environment. No external scripts are required.
 
-The scene opens on the pilot canopy in camera 34 with **FlightData** selected. Expand **Object Properties → Custom Properties** and change **BankDeg** or **PitchDeg**. Select **C101_Controls** and set **cockpit_seat** to 1 for the pilot, 2 for the instructor or 0 for the exterior. Use 35 for the instructor canopy and 36–39 for the frame details. Use camera 31 for the pilot, 32 for the instructor or 33 for a close view.
+The scene opens in camera 40 with both hoods raised and **C101_Controls** selected. Expand **Object Properties → Custom Properties** and set **canopy_front** and **canopy_rear** from 0 (closed) to 1 (open). To watch them move, keep camera 40, set **preview** to 1 and play frames 600–720.
 
-1. For the exterior demonstration, set **cockpit_seat** to 0 and **preview** to 1, select the **Preview** camera and start at **frame 420**. Press **Space** to watch the tailplane reach both stops and return to neutral. The complete preview runs for 600 frames at 30 fps. The first 420 frames preserve the earlier control sweep, with the speed brake extended at frame 373.
+For the instruments, select **FlightData** and change **BankDeg** or **PitchDeg**. Use camera 34 for the pilot canopy. On **C101_Controls**, set **cockpit_seat** to 1 for the pilot, 2 for the instructor or 0 for the exterior. Use 35 for the instructor canopy and 36–39 for the frame details. Use camera 31 for the pilot, 32 for the instructor or 33 for a close view.
+
+1. For the exterior demonstration, set **cockpit_seat** to 0 and **preview** to 1, select the **Preview** camera and start at **frame 420**. Press **Space** to watch the tailplane reach both stops and return to neutral. The complete preview runs for 720 frames at 30 fps. The first 420 frames preserve the earlier control sweep, with the speed brake extended at frame 373.
 2. Select **C101_Controls** in the Outliner and open **Object Properties → Custom Properties**. Set **preview** to **0** for manual control. Set **trim_deg** from **−2** to **+6.5**. Positive trim lowers the leading edge. Move **pitch** independently to operate the elevators.
 3. Adjust **gear** and **speedbrake** from 0 to 1, **flaps_deg** from 0 to 30 and **roll**, **pitch** and **yaw** from −1 to +1. You can keyframe these values. Set **preview** back to **1** to resume the demonstration.
 
@@ -50,14 +57,16 @@ For **external cameras and traffic**, load only [the aircraft GLB](CASA_C101EB_A
 
 ### Exterior controls
 
-Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **seven independent clips**. The Blender preview combines all motion on one timeline. A default export of that timeline will lose the independent clip layout.
+Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **nine independent clips**. The Blender preview combines all motion on one timeline. A default export of that timeline will lose the independent clip layout.
 
-1. Keep the node hierarchy, local pivots and original node names. Disable autoplay and looping. The GLB starts with gear down, flaps up, speed brake stowed and flight controls centred.
+1. Keep the node hierarchy, local pivots and original node names. Disable autoplay and looping. The GLB starts with gear down, flaps up, canopies closed, speed brake stowed and flight controls centred.
 2. Read the actual position of each control from the simulator. Clamp it to the input range below. Evaluate each clip at its own time in **seconds** with full weight. The clips contain absolute local rotations and have disjoint target nodes. If your engine blends poses, mask each clip to its own targets.
 3. Hold the last sample at full travel. If the engine expects normalized time, divide the sample time by the clip duration. The simulator determines how fast each control moves.
 
 | GLB clip | Input | Sample time | Duration | Motion |
 | --- | --- | --- | --- | --- |
+| `CanopyFront` | Pilot opening f ∈ [0, 1] | f | 1 s | Closed to 66° open. |
+| `CanopyRear` | Instructor opening r ∈ [0, 1] | r | 1 s | Closed to 66° open. |
 | `TailplaneTrim` | Nose-up trim d in degrees ∈ [−2, +6.5] | 2 + d | 8.5 s | 0 s nose down, **2 s neutral**, 8.5 s nose up. Both elevators follow the tailplane. |
 | `SpeedBrake` | Extension b ∈ [0, 1] | b | 1 s | 0 s flush, 0.5 s half open, 1 s fully extended at 45°. |
 | `LandingGear` | Extension g ∈ [0, 1] | 3 × g | 3 s | 0 s stowed, 3 s down. Drives the legs, doors and actuators together. |
@@ -65,6 +74,44 @@ Load [CASA_C101EB_Aguila_1.glb](CASA_C101EB_Aguila_1.glb) for the **seven indepe
 | `Ailerons` | Roll r ∈ [−1, 1] | 1 + r | 2 s | 0 s left, **1 s neutral**, 2 s right. Full right raises the right aileron 24° and lowers the left 17°. |
 | `Elevator` | Pitch p ∈ [−1, 1] | 1 + p | 2 s | 0 s nose down, **1 s neutral**, 2 s nose up. Travel ±20°. |
 | `Rudder` | Yaw y ∈ [−1, 1] | 1 + y | 2 s | 0 s left, **1 s neutral**, 2 s right. Travel ±20°. |
+
+### Opening the canopies
+
+The two clips live in the **aircraft GLB**. Each rotates one complete hood about its own sloping starboard sill. The glass, gasket, narrow frame and handles move together. The windscreen, central arch, fixed rear bow and optional `CanopyStructure` stay on the airframe. The 66° opening angle and hinge locations are estimates from photographs.
+
+| Seat | Blender property on `C101_Controls` | Aircraft clip | Target node |
+| --- | --- | --- | --- |
+| Pilot | `canopy_front` | `CanopyFront` | `Canopy.front` |
+| Instructor | `canopy_rear` | `CanopyRear` | `Canopy.aft` |
+
+For each seat, seek to the measured opening fraction in seconds. A reading of 35% gives 0.35 s. If the simulator supplies a single position, feed it to both clips. For a toggle, interpolate each position toward 0 or 1 at the host's chosen rate. Disable looping and hold the final pose. Keep evaluating these clips when the optional cockpit is unloaded.
+
+```js
+// Three.js with an existing aircraft AnimationMixer and loaded aircraft GLB
+const hoods = ['CanopyFront', 'CanopyRear'].map(name => {
+  const clip = THREE.AnimationClip.findByName(aircraft.animations, name);
+  const action = mixer.clipAction(clip).setLoop(THREE.LoopOnce, 1);
+  action.clampWhenFinished = true;
+  action.play();
+  action.paused = true;
+  return action;
+});
+
+function setCanopies(frontFraction, rearFraction = frontFraction) {
+  hoods[0].time = THREE.MathUtils.clamp(frontFraction, 0, 1);
+  hoods[1].time = THREE.MathUtils.clamp(rearFraction, 0, 1);
+  // Evaluate the aircraft mixer once after setting all nine control times.
+  mixer.update(0);
+}
+```
+
+Check `setCanopies(1, 0)` against the [pilot-only view](Previews/Pilot_canopy.png), then try `(0, 1)`, `(1, 1)` and `(0, 0)`. The port edge should rise. Changing seats should leave both openings unchanged.
+
+### Markings and depth precision
+
+Replace **both GLBs** when upgrading. Clear the host's cached copies if it reuses filenames. The [opaque livery atlas](Livery/C101_Airframe_Markings.png) includes the surrounding paint and maps directly onto selected skin faces. Preserve the material slots and `TEXCOORD_0`. Keep the printed lacquer opaque with normal depth testing and writing. The old insignia sheet is source artwork. Adding those decals again would draw a second surface.
+
+The Spanish flag is inset into the pilot's right wall. The port stabilizer uses the same lacquer coordinates as its mirrored starboard counterpart. Check the aircraft from both sides while orbiting, then inspect the [instrument panel and proxy settings](Cockpit/README.md#depth-and-visibility) from each seat.
 
 ### Tailplane trim
 
@@ -120,13 +167,14 @@ For a starting forward cockpit view in native glTF coordinates, place the eye ne
 
 ## Scope and verification
 
-This is a full-detail visual reconstruction. The [mesh report](geometry.json) lists 519,687 triangles, 43 meshes and 148 primitives. Five glTF texture entries use three embedded PNG images. Preserve alpha blending on the canopy and alpha masking on the markings. Benchmark the exterior mesh in the target simulator, especially for formation flight.
+This is a full-detail visual reconstruction. The [mesh report](geometry.json) lists 518,144 triangles, 36 meshes and 152 primitives. Five glTF texture entries use three embedded PNG images. Preserve alpha blending on the canopy and opaque shading on the markings. Benchmark the exterior mesh in the target simulator, especially for formation flight.
 
 The aircraft uses RAE 2822 wing sections. The airframe shape, internal linkages, speed brake openings, retraction timing, instrument layout and small insignia are approximations. The optional [instrument assembly](Cockpit/README.md) replaces the active static panel with 87 moving nodes. The host simulator supplies avionics, input bindings, flight dynamics, speed brake drag and pitching moment, and any collision model.
 
 - Blender reopened the master with automatic script execution disabled. Checks at 91 gear and 91 brake positions found about 26 mm minimum lateral clearance from the main gear and doors. At full travel the plate clears the nominal ground plane by about 0.36 m.
 - The tailplane cleared the fin, rudder and fuselage at 35 trim positions with three elevator settings each. The GLB was checked at 851 trim inputs.
-- Across 181 positions for each of 22 joints, the largest difference between the exported rotations and the Blender rig was under 0.017°. The speed brake linkage was checked at 1,001 inputs.
+- Across 181 positions for each of 24 joints, the largest difference between the exported rotations and the Blender rig was under 0.017°. The speed brake linkage was checked at 1,001 inputs.
+- The hoods cleared each other at 4,489 combinations of opening angles. Each was checked at 1° intervals against the fixed bows, windscreen and seats.
 - The [Khronos glTF validator](validation.json) reported zero issues. The offline viewer was tested in Chrome with the same GLB. No specific flight simulator was tested.
 
 ## Reference material
